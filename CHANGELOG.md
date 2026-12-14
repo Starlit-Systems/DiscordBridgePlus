@@ -1,0 +1,19 @@
+# Changelog
+
+## 2.1.0.0
+
+- Adds outgoing tells. Replying to a relayed tell sends `/tell` to that character. `!t Forename Surname@World message` is the manual form.
+- Public docs use generic channel examples.
+
+## 2.0.0.0
+
+First Discord Bridge+ build, based on Dalamud.DiscordBridge `0c7fe0c`.
+
+- Adds Discord-to-FFXIV chat for party, alliance, Free Company, linkshells 1–8, and cross-world linkshells 1–8.
+- Automatic and manual channel modes, `xl!` configuration commands, and `/pdiscord` controls.
+- Outgoing chat is off by default, including after a copy of an existing Discord Bridge config.
+- Requires a numerical Discord user ID and can lock outgoing chat to authorized characters.
+- Sanitizes text, rate limits submissions, drops duplicate and stale Discord events, and suppresses the echo of a remotely submitted message in the channel it came from.
+- Submits through the game's chat box on the framework thread. A Discord check mark means the client accepted that entry, not that the server delivered it.
+
+Not yet verified inside a running FFXIV client.

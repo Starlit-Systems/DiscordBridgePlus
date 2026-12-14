@@ -1,0 +1,10 @@
+---
+description: Discord Bridge+ project rules for agents
+alwaysApply: true
+---
+
+Read AGENTS.md and HANDOFF.md before changing this repository.
+
+Outgoing FFXIV chat is disabled by default and requires a numerical Discord user ID. Never commit tokens, plugin configs, or message logs. Never push to the upstream Dalamud.DiscordBridge remote.
+
+Keep game-free routing and tests in DiscordBridgePlus.Core. Submit chat only on the framework thread as one allowlisted channel command. Update HANDOFF.md when behavior, build status, or the next step changes. Record real test results only.

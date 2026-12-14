@@ -1,4 +1,6 @@
 using Dalamud.DiscordBridge.API;
+using Dalamud.DiscordBridge.Outgoing;
+using DiscordBridgePlus.Core;
 using Dalamud.DiscordBridge.Attributes;
 using Dalamud.DiscordBridge.Model;
 using Dalamud.Game.Chat;
@@ -26,6 +28,7 @@ namespace Dalamud.DiscordBridge
         public DiscordHandler Discord;
         public Configuration Config;
         public DiscordBridgeProvider DiscordBridgeProvider;
+        internal OutgoingChatBridge Outgoing;
 
         static readonly IPluginLog Logger = Service.Logger;
 
@@ -42,6 +45,7 @@ namespace Dalamud.DiscordBridge
 
             this.Config = pluginInterface.GetPluginConfig() as Configuration ?? new Configuration();
             this.Config.Initialize(pluginInterface);
+            this.Config = LegacyConfigMigrator.Apply(this.Config, pluginInterface);
 
             pluginInterface.UiBuilder.OpenConfigUi += this.OpenConfigUi;
 
@@ -72,6 +76,7 @@ namespace Dalamud.DiscordBridge
             
             this.DiscordBridgeProvider = new DiscordBridgeProvider(pluginInterface, new DiscordBridgeAPI(this));
             this.Discord = new DiscordHandler(this);
+            this.Outgoing = new OutgoingChatBridge(this);
             // Task t = this.Discord.Start(); // bot won't start if we just have this
 
 
@@ -163,6 +168,7 @@ namespace Dalamud.DiscordBridge
 
         private async void OnLogoutEvent(int type, int code)
         {
+            this.Outgoing?.InvalidatePending("Character is not logged in.");
             // Parameters:
             //   type:
             //     The type of logout.
@@ -199,6 +205,23 @@ namespace Dalamud.DiscordBridge
         {
             if (message.IsHandled) return; // don't process a message that's been handled.
 
+            var suppressChannelId = 0UL;
+            if (this.Outgoing != null
+                && OutgoingDestinationCatalog.TryMapIncoming(message.LogKind.ToString(), out _))
+            {
+                if (this.Outgoing.Echo.TryConsume(
+                        message.LogKind.ToString(),
+                        message.Sender.TextValue,
+                        this.cachedPlayerName,
+                        message.Message.TextValue,
+                        DateTimeOffset.UtcNow.ToUnixTimeMilliseconds(),
+                        out var echo))
+                {
+                    suppressChannelId = echo.DiscordChannelId;
+                    this.Outgoing.NoteEcho(echo);
+                }
+            }
+
             if (message.LogKind == XivChatType.RetainerSale)
             {
                 this.Discord.MessageQueue.Enqueue(new QueuedRetainerItemSaleEvent 
@@ -215,10 +238,39 @@ namespace Dalamud.DiscordBridge
                     ChatType = message.LogKind,
                     Message = message.Message,
                     Sender = message.Sender,
-                    AvatarUrl = ""
+                    AvatarUrl = "",
+                    SuppressDiscordChannelId = suppressChannelId,
                 });
             }
             
+        }
+
+        public string AuthorizeCurrentCharacter()
+        {
+            var game = GameReadinessProbe.Capture();
+            if (!game.LoggedIn || string.IsNullOrWhiteSpace(game.CharacterName))
+                return "Log into a character before authorizing it.";
+
+            this.Config.AuthorizedCharacters.RemoveAll(character =>
+                (character.ContentId != 0 && character.ContentId == game.ContentId)
+                || character.Name.Equals(game.CharacterName, StringComparison.OrdinalIgnoreCase));
+            this.Config.AuthorizedCharacters.Add(new AuthorizedCharacter
+            {
+                Name = game.CharacterName,
+                World = game.HomeWorld,
+                ContentId = game.ContentId,
+            });
+            this.Config.Save();
+            var world = string.IsNullOrEmpty(game.HomeWorld) ? string.Empty : $" on {game.HomeWorld}";
+            return $"Authorized {game.CharacterName}{world}.";
+        }
+
+        public void RemoveAuthorizedCharacter(ulong contentId, string name)
+        {
+            this.Config.AuthorizedCharacters.RemoveAll(character =>
+                (contentId != 0 && character.ContentId == contentId)
+                || character.Name.Equals(name, StringComparison.OrdinalIgnoreCase));
+            this.Config.Save();
         }
 
         private void OpenConfigUi()
@@ -296,6 +348,7 @@ namespace Dalamud.DiscordBridge
 
             this.DiscordBridgeProvider.Dispose();
             
+            this.Outgoing?.Dispose();
             this.Discord.Dispose();
 
             this.commandManager.Dispose();
@@ -311,6 +364,9 @@ namespace Dalamud.DiscordBridge
             Service.State.Login -= OnLoginEvent;
             
             Service.State.Logout -= OnLogoutEvent;
+            Service.State.TerritoryChanged -= OnTerritoryChanged;
+            Service.Framework.Update -= OnFrameworkUpdate;
+            Service.Chat.ChatMessage -= ChatOnOnChatMessage;
         }
 
         public void Dispose()

@@ -1,5 +1,6 @@
 ﻿using System.Collections.Generic;
 using Dalamud.Game.Text;
+using DiscordBridgePlus.Core;
 
 namespace Dalamud.DiscordBridge.Model
 {
@@ -9,6 +10,10 @@ namespace Dalamud.DiscordBridge.Model
         public ulong WebhookId { get; set; }
         public bool IsBidirectional { get; set; }
         public bool IsContentFinder { get; set; }
+        public OutgoingChatMode OutgoingMode { get; set; } = OutgoingChatMode.Disabled;
+        public OutgoingChatDestination? DefaultOutgoingDestination { get; set; }
+        public List<OutgoingChatDestination> AllowedOutgoingDestinations { get; set; } = [];
+        public bool AllowExplicitOverride { get; set; } = true;
 
         public void SetUnique(XivChatType type)
         {

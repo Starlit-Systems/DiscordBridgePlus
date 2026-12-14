@@ -1,0 +1,36 @@
+Discord Bridge+
+Copyright (C) 2026 Starlit Systems
+
+This program is free software: you can redistribute it and/or modify
+it under the terms of the GNU Affero General Public License as published
+by the Free Software Foundation, either version 3 of the License, or
+(at your option) any later version.
+
+This program is distributed in the hope that it will be useful,
+but WITHOUT ANY WARRANTY; without even the implied warranty of
+MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See the
+GNU Affero General Public License for more details.
+
+You should have received a copy of the GNU Affero General Public License
+along with this program. If not, see <https://www.gnu.org/licenses/>.
+
+Discord Bridge+ is based on Dalamud.DiscordBridge:
+https://github.com/reiichi001/Dalamud.DiscordBridge
+
+The original plugin is by goat, Franz, and reiichi001 (Robert Baker).
+Their copyright and the AGPL-3.0 license in LICENSE are retained.
+IsBidirectional and the rest of the upstream relay are their work.
+New outgoing-chat code is Copyright (C) 2026 Starlit Systems and is
+licensed under the same AGPL-3.0 terms.
+
+Source for this fork: https://github.com/starlit-systems/DiscordBridgePlus
+
+Third-party libraries are used unmodified under their own licenses:
+- Discord.Net 3.20.1
+- NetStone 1.4.1
+- Dalamud.NET.Sdk 15.0.0 and FFXIVClientStructs, as provided by Dalamud
+- xUnit, used only for tests
+
+No third-party plugin source is copied into this repository.
+Chat is submitted through FFXIVClientStructs' UIModule.ProcessChatBoxEntry,
+which is part of the Dalamud API 15 reference assemblies.

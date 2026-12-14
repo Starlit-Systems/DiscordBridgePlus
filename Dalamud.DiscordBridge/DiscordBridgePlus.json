@@ -1,0 +1,10 @@
+{
+  "Author": "Starlit Systems",
+  "Name": "Discord Bridge+",
+  "InternalName": "DiscordBridgePlus",
+  "Description": "Bidirectional chat between FFXIV and Discord. Fork of Dalamud.DiscordBridge by goat, Franz, and reiichi001, licensed under the GNU AGPL v3.",
+  "RepoUrl": "https://github.com/starlit-systems/DiscordBridgePlus",
+  "Tags": [ "discord", "chat" ],
+  "Punchline": "Send and receive FFXIV chat through Discord.",
+  "ApplicableVersion": "any"
+}

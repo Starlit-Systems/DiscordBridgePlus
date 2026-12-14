@@ -9,5 +9,6 @@ namespace Dalamud.DiscordBridge.Model
         public required SeString Sender { get; set; }
         public required XivChatType ChatType { get; set; }
         public required string AvatarUrl { get; set; }
+        public ulong SuppressDiscordChannelId { get; set; }
     }
 }

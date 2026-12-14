@@ -1,0 +1,25 @@
+# Tasks
+
+## Done
+
+- Cloned `reiichi001/Dalamud.DiscordBridge` at `0c7fe0c` with history, and named the remote `upstream`.
+- Confirmed AGPL-3.0, Dalamud.NET.Sdk 15.0.0, and Discord.Net 3.20.1.
+- Baseline Release build of that commit succeeded.
+- Chose a separate internal name, `DiscordBridgePlus`, and a non-destructive config import.
+- Implemented outgoing routing, commands, character lock, sanitizing, rate limits, echo suppression, and the `/pdiscord` sections.
+- Release build of 2.1.0.0 succeeded. Core tests: 30 passed.
+- Published `Starlit-Systems/DiscordBridgePlus`. Version 2.1.0.0 replaces 2.0.0.0.
+- Outgoing tells: reply to a relayed tell, or use `!t Forename Surname@World message`.
+
+## In progress
+
+- In-game verification of chat submission. Blocked on the user installing the plugin and sending the test messages.
+
+## Pending
+
+- After upstream moves, review `git fetch upstream` and merge only the relay fixes we still want.
+- Optional later work, not part of this release: native Discord slash commands, more destinations, message splitting, and login/logout notices.
+
+## Acceptance for the first live test
+
+The manual checklist in TESTING.md passes for the channels you configure, including one tell reply and one manual tell, with the original plugin disabled and no duplicate echo.

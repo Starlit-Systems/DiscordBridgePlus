@@ -269,7 +269,7 @@ namespace Dalamud.DiscordBridge
 
                             try
                             {
-                                await this.Plugin.Discord.SendChatEvent(messagetext ?? "Missing text - how did you manage this?", senderName ?? "Invalid SenderName", senderWorld, chatEvent.ChatType, chatEvent.AvatarUrl);
+                                await this.Plugin.Discord.SendChatEvent(messagetext ?? "Missing text - how did you manage this?", senderName ?? "Invalid SenderName", senderWorld, chatEvent.ChatType, chatEvent.AvatarUrl, chatEvent.SuppressDiscordChannelId);
                             }
                             catch (Exception e)
                             {

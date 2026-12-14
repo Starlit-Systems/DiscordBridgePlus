@@ -6,6 +6,7 @@ using Dalamud.DiscordBridge.Model;
 using Dalamud.Game.Text;
 using Dalamud.Plugin.Services;
 using Discord;
+using DiscordBridgePlus.Core;
 using Discord.Webhook;
 using Discord.WebSocket;
 using Lumina.Text.ReadOnly;
@@ -180,7 +181,16 @@ namespace Dalamud.DiscordBridge
             if (message.Author.IsBot || message.Author.IsWebhook)
                 return;
 
-            var args = message.Content.Split();
+            var content = message.Content ?? string.Empty;
+            var prefix = string.IsNullOrEmpty(this.plugin.Config.DiscordBotPrefix) ? "xl!" : this.plugin.Config.DiscordBotPrefix;
+            if (!content.StartsWith(prefix, StringComparison.Ordinal))
+            {
+                if (this.plugin.Outgoing != null)
+                    await this.plugin.Outgoing.HandleIncomingAsync(message);
+                return;
+            }
+
+            var args = content.Split();
 
             // if it doesn't start with the bot prefix, ignore it.
             if (!args[0].StartsWith(this.plugin.Config.DiscordBotPrefix))
@@ -198,6 +208,15 @@ namespace Dalamud.DiscordBridge
 
             try
             {
+                if (OutgoingCommandParser.TryParse(content, prefix, out var outgoingCommand))
+                {
+                    if (!await this.EnsureOutgoingOwner(message))
+                        return;
+
+                    await this.plugin.Outgoing.ExecuteCommandAsync(message, outgoingCommand);
+                    return;
+                }
+
                 if (args[0] == this.plugin.Config.DiscordBotPrefix + "setchannel" &&
                     await EnsureOwner(message.Author, message.Channel))
                 {
@@ -980,6 +999,7 @@ namespace Dalamud.DiscordBridge
                         .ConfigureAwait(false);
                     ;
                     Logger.Verbose(m.Id.ToString());
+                    await this.SendOutgoingHelp(message.Channel);
 
                     return;
                 }
@@ -990,7 +1010,7 @@ namespace Dalamud.DiscordBridge
             }
         }
 
-        private static async Task SendGenericEmbed(ISocketMessageChannel channel, string message, string title, uint color)
+        internal static async Task SendGenericEmbed(ISocketMessageChannel channel, string message, string title, uint color)
         {
             var builder = new EmbedBuilder()
                 .WithTitle(title)
@@ -1028,6 +1048,82 @@ namespace Dalamud.DiscordBridge
                     null,
                     embed: embed)
                 .ConfigureAwait(false);
+        }
+
+        private async Task SendOutgoingHelp(ISocketMessageChannel channel)
+        {
+            var prefix = this.plugin.Config.DiscordBotPrefix;
+            var embed = new EmbedBuilder()
+                .WithTitle("Discord Bridge+ outgoing chat")
+                .WithDescription("Outgoing chat is off until you enable it. Incoming relay is unchanged.")
+                .WithColor(new Color(EmbedColorFine))
+                .AddField($"{prefix}setoutgoing <destination>", "Automatic routing. Example: `xl!setoutgoing cwls2` sends ordinary messages in this channel to Cross-World Linkshell 2.")
+                .AddField($"{prefix}setoutgoing manual", "Require an explicit destination such as `!p`, `!a`, or `xl!say p message`.")
+                .AddField($"{prefix}setoutgoing none", "Stop sending this channel to FFXIV. Incoming messages stay as they are.")
+                .AddField($"{prefix}setallowed <dest,dest>", "Limit explicit destinations. Example: `xl!setallowed p,alliance`. Use `none` to clear the list.")
+                .AddField($"{prefix}pauseoutgoing / {prefix}resumeoutgoing", "Immediately stop or allow outgoing chat. Incoming relay keeps running. Pausing cancels messages that have not been submitted.")
+                .AddField($"{prefix}listoutgoing / {prefix}status", "Show this channel's routing, or the bridge status. Status never includes the bot token.")
+                .AddField($"{prefix}say <destination> <message>", "Send one message when Discord will not accept a leading slash. Example: `xl!say p I'll be ready.`")
+                .AddField("Tells", "Reply to a relayed tell to answer that character. Otherwise use `!t Forename Surname@World message`, or `xl!say t Forename Surname@World message`. A tell-only channel accepts a reply to any relayed character. A mixed channel only does this when the message is labeled `[tell]`.")
+                .AddField($"{prefix}setguild this|any", "Optionally limit outgoing chat to this Discord server, or allow any server.")
+                .AddField("Manual prefixes", "`!p`, `!a`, `!fc`, `!t`, `!cwl1` through `!cwl8`, and `!l1` through `!l8`. A leading `/` works only when Discord does not treat it as a slash command.")
+                .Build();
+            await channel.SendMessageAsync(null, embed: embed).ConfigureAwait(false);
+        }
+
+        internal async Task TryAddReactionAsync(ulong channelId, ulong messageId, string emoji)
+        {
+            if (this.socketClient.GetChannel(channelId) is not IMessageChannel channel)
+                return;
+
+            var fetched = await channel.GetMessageAsync(messageId).ConfigureAwait(false);
+            if (fetched is IUserMessage userMessage)
+                await userMessage.AddReactionAsync(new Emoji(emoji)).ConfigureAwait(false);
+        }
+
+        internal string DescribeChannel(ulong channelId)
+        {
+            try
+            {
+                if (this.socketClient.GetChannel(channelId) is SocketGuildChannel guildChannel && !string.IsNullOrWhiteSpace(guildChannel.Name))
+                    return "#" + guildChannel.Name;
+            }
+            catch (Exception)
+            {
+                // The channel name is optional. The id is enough when Discord is disconnected.
+            }
+
+            return string.Empty;
+        }
+
+        private async Task<bool> EnsureOutgoingOwner(SocketMessage message)
+        {
+            var ownerId = OwnerIdentity.Resolve(this.plugin.Config.DiscordOwnerId, this.plugin.Config.DiscordOwnerName);
+            if (ownerId == 0)
+            {
+                if (await this.EnsureOwner(message.Author))
+                {
+                    await SendGenericEmbed(message.Channel,
+                        "Outgoing commands require your numerical Discord user ID. Open `/pdiscord` and save it there. Remote chat stays off until then.",
+                        "Outgoing chat", EmbedColorError);
+                }
+                else
+                {
+                    await SendGenericEmbed(message.Channel,
+                        "You are not allowed to run commands for this bot.",
+                        "Error", EmbedColorError);
+                }
+
+                return false;
+            }
+
+            if (message.Author.Id == ownerId)
+                return true;
+
+            await SendGenericEmbed(message.Channel,
+                "You are not allowed to run commands for this bot.",
+                "Error", EmbedColorError);
+            return false;
         }
 
         /// <summary>
@@ -1118,7 +1214,7 @@ namespace Dalamud.DiscordBridge
 
         }
 
-        public async Task SendChatEvent(string message, string senderName, string senderWorld, XivChatType chatType, string avatarUrl = "")
+        public async Task SendChatEvent(string message, string senderName, string senderWorld, XivChatType chatType, string avatarUrl = "", ulong suppressChannelId = 0)
         {
             // set fields for true chat messages or custom via ipc
             if (chatType != XivChatTypeExtensions.IpcChatType)
@@ -1265,6 +1361,9 @@ namespace Dalamud.DiscordBridge
 
             foreach (var channelConfig in applicableChannels)
             {
+                if (suppressChannelId != 0 && channelConfig.Key == suppressChannelId)
+                    continue;
+
                 var socketChannel = this.socketClient.GetChannel(channelConfig.Key);
 
                 if (socketChannel == null)
