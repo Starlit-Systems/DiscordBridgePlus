@@ -32,7 +32,7 @@ Example setup, after the owner sends the commands in the channels they choose:
 
 Allowlisted outgoing destinations are party, alliance, Free Company, tells, CWLS 1–8, and linkshell 1–8, using `/p`, `/a`, `/fc`, `/tell`, `/cwl1`–`/cwl8`, and `/l1`–`/l8`. Configuration also accepts `cwlsN` and `lsN`.
 
-A tell is `/tell Forename Surname@World` plus the sanitized message. The recipient comes from a reply to that person's relayed tell, or from `!t`, `!tell`, `!w`, `!whisper`, or `xl!say t`. The name is two letter-only words and the world is one letter-only word. A tell-only channel treats a reply to a relayed character as that recipient. A mixed channel does so only when the referenced message is labeled `[tell]`. Plain text with no recipient is rejected.
+A tell is `/tell Forename Surname@World` plus the sanitized message. The recipient comes from a reply to that person's relayed tell, or from `!t`, `!tell`, `!w`, `!whisper`, or `xl!say t`. The name is two letter-only words and the world is one letter-only word. A tell-only channel treats a reply to a relayed character as that recipient. A mixed channel does so only when the referenced message is labeled `[tell]`. A tell typed in the game is relayed as `[tell Forename Surname@World]`. Plain text with no recipient is rejected.
 
 Say, yell, shout, and PvP team are not enabled. Incoming-only events such as retainer sales and Free Company login notices are not outgoing destinations.
 

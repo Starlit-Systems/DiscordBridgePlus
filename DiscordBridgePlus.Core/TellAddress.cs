@@ -64,6 +64,29 @@ public sealed partial class TellAddress
         return !string.IsNullOrEmpty(text) && TellLabelPattern().IsMatch(text);
     }
 
+    public static string WithRecipient(string slug, string? recipient)
+    {
+        if (string.IsNullOrWhiteSpace(slug))
+            slug = "tell";
+        if (string.IsNullOrWhiteSpace(recipient))
+            return slug.Trim();
+        return slug.Trim() + " " + recipient.Trim();
+    }
+
+    public static bool TryReadLabeledRecipient(string? text, out TellAddress address)
+    {
+        address = null!;
+        if (string.IsNullOrEmpty(text))
+            return false;
+
+        var match = LabeledRecipientPattern().Match(text);
+        if (!match.Success)
+            return false;
+
+        address = From(match);
+        return true;
+    }
+
     private static TellAddress From(Match match) => new()
     {
         Forename = match.Groups["first"].Value,
@@ -80,6 +103,9 @@ public sealed partial class TellAddress
     [GeneratedRegex(@"(?<![A-Za-z])(?<first>[A-Za-z]{2,15}) (?<last>[A-Za-z]{2,15})[@＠](?<world>[A-Za-z]{2,32})(?![A-Za-z])", RegexOptions.CultureInvariant)]
     private static partial Regex IdentitySearchPattern();
 
-    [GeneratedRegex(@"\[\s*tell\s*\]", RegexOptions.IgnoreCase | RegexOptions.CultureInvariant)]
+    [GeneratedRegex(@"\[\s*tell(?:\s+[^\]]+)?\s*\]", RegexOptions.IgnoreCase | RegexOptions.CultureInvariant)]
     private static partial Regex TellLabelPattern();
+
+    [GeneratedRegex(@"\[\s*tell\s+(?<first>[A-Za-z]{2,15}) (?<last>[A-Za-z]{2,15})[@＠](?<world>[A-Za-z]{2,32})\s*\]", RegexOptions.IgnoreCase | RegexOptions.CultureInvariant)]
+    private static partial Regex LabeledRecipientPattern();
 }

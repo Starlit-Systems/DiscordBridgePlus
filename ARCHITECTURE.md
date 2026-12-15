@@ -37,7 +37,7 @@ Commands that start with the prefix never enter step 2. `xl!say` is parsed as a 
 
 Submitted commands are the short aliases from the Lodestone text-command list: `/p`, `/a`, `/fc`, `/tell`, `/cwl1`–`/cwl8`, `/l1`–`/l8`. Party and cross-world party both use `/p`. There is no separate cross-world alliance command. Configuration aliases also accept the upstream slugs `cwls1`–`cwls8` and `ls1`–`ls8`.
 
-A tell command is built only after the recipient parses as `Forename Surname@World`. The bridge reads that identity from the Discord message being replied to: the webhook username, the embed author, or the relay text. It submits `/tell` plus the sanitized reply. `!t Forename Surname@World message` is the manual form. `TellIncoming` and `TellOutgoing` both map to that destination for echo suppression.
+A tell command is built only after the recipient parses as `Forename Surname@World`. The bridge reads that identity from the Discord message being replied to: a `[tell Forename Surname@World]` label, the webhook username, the embed author, or the relay text. It submits `/tell` plus the sanitized reply. `!t Forename Surname@World message` is the manual form. `TellIncoming` and `TellOutgoing` both map to that destination for echo suppression. A tell typed in the game is posted with the recipient in the label, `[tell Forename Surname@World]`. The webhook name stays the character who sent it.
 
 Say, yell, shout, and PvP team are not destinations.
 

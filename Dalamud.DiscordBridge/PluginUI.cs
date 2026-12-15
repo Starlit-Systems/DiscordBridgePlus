@@ -456,7 +456,7 @@ namespace Dalamud.DiscordBridge
         private void DrawDiagnostics()
         {
             BridgeTheme.Section("Status", "A cross in Discord means that message was not submitted. A sent message gets no reaction.");
-            var version = typeof(DiscordBridgePlugin).Assembly.GetName().Version?.ToString() ?? "2.1.4.0";
+            var version = typeof(DiscordBridgePlugin).Assembly.GetName().Version?.ToString() ?? "2.1.5.0";
             ImGui.Text("Plugin version: " + version);
             ImGui.Text("Dalamud API: 15");
             ImGui.Text("Game ready: " + (this.readiness.LoggedIn ? "logged in" : "logged out"));

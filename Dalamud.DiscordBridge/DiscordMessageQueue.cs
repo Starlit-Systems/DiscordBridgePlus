@@ -3,6 +3,7 @@ using System.Collections.Concurrent;
 using System.Linq;
 using System.Threading;
 using Dalamud.DiscordBridge.Model;
+using DiscordBridgePlus.Core;
 using Dalamud.Game.Text;
 using Dalamud.Game.Text.SeStringHandling;
 using Dalamud.Game.Text.SeStringHandling.Payloads;
@@ -269,7 +270,10 @@ namespace Dalamud.DiscordBridge
 
                             try
                             {
-                                await this.Plugin.Discord.SendChatEvent(messagetext ?? "Missing text - how did you manage this?", senderName ?? "Invalid SenderName", senderWorld, chatEvent.ChatType, chatEvent.AvatarUrl, chatEvent.SuppressDiscordChannelId);
+                                var tellRecipient = chatEvent.ChatType == XivChatType.TellOutgoing
+                                    ? ReadTellRecipient(chatEvent.Sender)
+                                    : null;
+                                await this.Plugin.Discord.SendChatEvent(messagetext ?? "Missing text - how did you manage this?", senderName ?? "Invalid SenderName", senderWorld, chatEvent.ChatType, chatEvent.AvatarUrl, chatEvent.SuppressDiscordChannelId, tellRecipient);
                             }
                             catch (Exception e)
                             {
@@ -297,6 +301,34 @@ namespace Dalamud.DiscordBridge
 
                 Thread.Yield();
             }
+        }
+
+        private static string? ReadTellRecipient(SeString sender)
+        {
+            if (sender.Payloads.FirstOrDefault(x => x.Type == PayloadType.Player) is PlayerPayload player
+                && !string.IsNullOrWhiteSpace(player.PlayerName))
+            {
+                var world = string.Empty;
+                try
+                {
+                    world = player.World.Value.Name.ExtractText();
+                }
+                catch (Exception)
+                {
+                    world = string.Empty;
+                }
+
+                return string.IsNullOrWhiteSpace(world)
+                    ? player.PlayerName.Trim()
+                    : player.PlayerName.Trim() + "@" + world.Trim();
+            }
+
+            var text = sender.TextValue?.Trim();
+            if (string.IsNullOrWhiteSpace(text))
+                return null;
+            if (TellAddress.TryParseIdentity(text, out var identity) || TellAddress.TryFindIdentity(text, out identity))
+                return identity.Target;
+            return text;
         }
     }
 }

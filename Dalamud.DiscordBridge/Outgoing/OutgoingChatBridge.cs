@@ -239,6 +239,11 @@ internal sealed class OutgoingChatBridge : IDisposable
         if (!looksLikeTell)
             return null;
 
+        if (TellAddress.TryReadLabeledRecipient(content, out var fromLabel))
+            return fromLabel;
+        if (TellAddress.TryReadLabeledRecipient(embedTitle, out var fromTitle))
+            return fromTitle;
+
         if (TellAddress.TryParseIdentity(referenced.Author.Username, out var fromAuthor))
             return fromAuthor;
         if (TellAddress.TryParseIdentity(embedAuthor, out var fromEmbed))

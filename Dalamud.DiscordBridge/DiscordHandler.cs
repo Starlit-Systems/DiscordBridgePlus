@@ -1064,7 +1064,7 @@ namespace Dalamud.DiscordBridge
                 .AddField($"{prefix}pauseoutgoing / {prefix}resumeoutgoing", "Immediately stop or allow outgoing chat. Incoming relay keeps running. Pausing cancels messages that have not been submitted.")
                 .AddField($"{prefix}listoutgoing / {prefix}status", "Show this channel's routing, or the bridge status. Status never includes the bot token.")
                 .AddField($"{prefix}say <destination> <message>", "Send one message when Discord will not accept a leading slash. Example: `xl!say p I'll be ready.`")
-                .AddField("Tells", "Reply to a relayed tell to answer that character. Otherwise use `!t Forename Surname@World message`, or `xl!say t Forename Surname@World message`. A tell-only channel accepts a reply to any relayed character. A mixed channel only does this when the message is labeled `[tell]`.")
+                .AddField("Tells", "Reply to a relayed tell to answer that character. Otherwise use `!t Forename Surname@World message`, or `xl!say t Forename Surname@World message`. A tell-only channel accepts a reply to any relayed character. A mixed channel only does this when the message is labeled `[tell]`. A tell typed in the game is labeled `[tell Forename Surname@World]`.")
                 .AddField($"{prefix}setguild this|any", "Optionally limit outgoing chat to this Discord server, or allow any server.")
                 .AddField("Manual prefixes", "`!p`, `!a`, `!fc`, `!t`, `!cwl1` through `!cwl8`, and `!l1` through `!l8`. A leading `/` works only when Discord does not treat it as a slash command.")
                 .Build();
@@ -1204,7 +1204,7 @@ namespace Dalamud.DiscordBridge
 
         }
 
-        public async Task SendChatEvent(string message, string senderName, string senderWorld, XivChatType chatType, string avatarUrl = "", ulong suppressChannelId = 0)
+        public async Task SendChatEvent(string message, string senderName, string senderWorld, XivChatType chatType, string avatarUrl = "", ulong suppressChannelId = 0, string? tellRecipient = null)
         {
             // set fields for true chat messages or custom via ipc
             if (chatType != XivChatTypeExtensions.IpcChatType)
@@ -1347,6 +1347,8 @@ namespace Dalamud.DiscordBridge
             bool senderInMessage = this.plugin.Config.SenderInMessage;
 
             var chatTypeText = this.plugin.Config.CustomSlugsConfigs.TryGetValue(chatType, out var x) ? x : chatType.GetSlug();
+            if (!string.IsNullOrWhiteSpace(tellRecipient))
+                chatTypeText = TellAddress.WithRecipient(chatTypeText, tellRecipient);
             
 
             foreach (var channelConfig in applicableChannels)

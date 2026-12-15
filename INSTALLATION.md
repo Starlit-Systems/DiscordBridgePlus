@@ -16,7 +16,7 @@ A Release build from this tree has not been installed into the live game by this
 
 ## Install from the Starlit Systems feed
 
-Version 2.1.4.0 is listed in the feed.
+Version 2.1.5.0 is listed in the feed.
 
 1. `/xlsettings`, **Experimental**, custom plugin repository:
 
@@ -27,7 +27,7 @@ Version 2.1.4.0 is listed in the feed.
 2. `/xlplugins`, install **Discord Bridge+**.
 3. Keep the original plugin disabled while this one is enabled.
 
-The older feed URL, `https://raw.githubusercontent.com/starlit-systems/HonorificCarousel/main/pluginmaster.json`, lists the same 2.1.4.0 release. Later feed edits must not roll Honorific Carousel or SubLedger backward.
+The older feed URL, `https://raw.githubusercontent.com/starlit-systems/HonorificCarousel/main/pluginmaster.json`, lists the same 2.1.5.0 release. Later feed edits must not roll Honorific Carousel or SubLedger backward.
 
 ## First run
 
@@ -53,7 +53,7 @@ In an automatic channel, type a normal message. In a manual channel, name the de
 
 Tells need a recipient. Reply to the Discord message for that tell and type the response. The bridge reads the character on the message you replied to and submits one `/tell Forename Surname@World` command. When there is no message to reply to, use `!t Forename Surname@World message` or `xl!say t Forename Surname@World message`. `!tell`, `!w`, and `!whisper` are the same command.
 
-On a channel whose incoming types are only tells, a reply to any relayed character message is a tell. On a channel that also carries other chat, the reply is a tell only when that message is labeled `[tell]`.
+On a channel whose incoming types are only tells, a reply to any relayed character message is a tell. On a channel that also carries other chat, the reply is a tell only when that message is labeled `[tell]`. A tell typed in the game is labeled `[tell Forename Surname@World]`.
 
 `xl!pauseoutgoing` stops outgoing chat and drops anything not yet submitted. Incoming relay continues. The same switch is the checkbox in `/pdiscord`.
 

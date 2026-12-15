@@ -404,6 +404,11 @@ public sealed class OutgoingChatTests
         Assert.True(TellAddress.LooksLikeTellRelay("**[tell]** hello"));
         Assert.True(TellAddress.TryFindIdentity("**[tell]** Forename Surname＠World: hello", out var found));
         Assert.Equal("Forename", found.Forename);
+        Assert.Equal("tell Forename Surname@World", TellAddress.WithRecipient("tell", "Forename Surname@World"));
+        Assert.True(TellAddress.LooksLikeTellRelay("**[tell Forename Surname@World]** On my way"));
+        Assert.True(TellAddress.TryReadLabeledRecipient("**[tell Forename Surname＠World]** On my way", out var labeled));
+        Assert.Equal("Forename Surname@World", labeled.Target);
+        Assert.False(TellAddress.TryReadLabeledRecipient("**[tell]** Forename Surname@World: hello", out _));
         Assert.False(TellAddress.TryParseMessage("!logout", out _, out _));
         Assert.False(TellAddress.TryParseIdentity("not a character", out _));
     }

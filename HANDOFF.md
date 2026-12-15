@@ -1,10 +1,10 @@
 # Handoff
 
-Last updated: 2026-12-14T21:16:00-07:00
+Last updated: 2026-12-14T21:20:00-07:00
 
 ## Phase
 
-Version 2.1.4.0 is published. A message sent from Discord, including a tell, is not posted back into Discord. Messages typed in the game still relay.
+Version 2.1.5.0 is in the working tree and is not published. The feed still lists 2.1.4.0. A tell typed in the game is labeled with the recipient.
 
 ## Upstream
 
@@ -16,7 +16,7 @@ Version 2.1.4.0 is published. A message sent from Discord, including a tell, is 
 ## This fork
 
 - Internal name: `DiscordBridgePlus`
-- Assembly version: 2.1.4.0
+- Assembly version in the tree: 2.1.5.0. The published feed is still 2.1.4.0.
 - GitHub repo: `https://github.com/Starlit-Systems/DiscordBridgePlus`
 - Source commit: `69a40be330ec991cec8968eafd9aea1d0a2c9b8b`, tag `v2.1.4.0`
 - Release zip: `https://github.com/starlit-systems/DiscordBridgePlus/releases/download/v2.1.4.0/DiscordBridgePlus.zip`
@@ -48,7 +48,7 @@ Version 2.1.4.0 is published. A message sent from Discord, including a tell, is 
 - 500 characters includes the channel command. Overlong text is rejected, not split.
 - Smileys that Discord turns into emoji are sent as the text that was typed. `:)` stays `:)`, and `:D` stays `:D`.
 - Symbols confirmed in FFXIV chat are kept, including the Alt+3 heart. Discord's emoji heart is sent as that heart. Other emoji are removed before the chat line is built.
-- A submitted Discord message gets no reaction. A rejected message gets a cross and a short reason. That message is not posted back into Discord, including an outgoing tell. Messages typed in the game still relay.
+- A submitted Discord message gets no reaction. A rejected message gets a cross and a short reason. That message is not posted back into Discord, including an outgoing tell. Messages typed in the game still relay. A tell typed in the game is labeled `[tell Forename Surname@World]`.
 - Free Company membership comes from `InfoProxyFreeCompany`. An empty nameplate tag does not block `/fc`.
 - `/pdiscord` uses a themed header and sidebar, in the same style as the other Starlit plugin windows. Bot setup and Chat setup open step-by-step guides from the sidebar.
 

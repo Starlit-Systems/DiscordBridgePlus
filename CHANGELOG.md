@@ -1,5 +1,9 @@
 # Changelog
 
+## 2.1.5.0
+
+- A tell typed in the game is labeled `[tell Forename Surname@World]` in Discord.
+
 ## 2.1.4.0
 
 - A tell sent from Discord is not posted back into Discord. Messages typed in the game still relay. A failed send still gets a cross.

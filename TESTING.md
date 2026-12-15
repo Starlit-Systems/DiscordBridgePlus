@@ -2,7 +2,7 @@
 
 Automated tests live in `DiscordBridgePlus.Tests` and exercise `DiscordBridgePlus.Core` with a fake chat submitter. They do not start FFXIV, Discord, or Dalamud.
 
-Last run on 2026-12-14, after outgoing tells are not relayed back:
+Last run on 2026-12-14, after an in-game tell label includes the recipient:
 
 ```text
 dotnet test .\DiscordBridgePlus.Tests\DiscordBridgePlus.Tests.csproj --configuration Release
@@ -32,6 +32,7 @@ The plugin Release build the same day completed with 0 errors. The tag `v2.1.4.0
 - A message older than the replay window is ignored
 - A character change and plugin invalidation cancel a pending submission
 - The originating channel's echo is consumed once; an outgoing tell matches even though the log names the recipient; another player and an unmatched in-game line are not
+- An in-game tell label is `[tell Forename Surname@World]`, and a reply uses that recipient. A plain `[tell]` label still counts, and a name after that label is not treated as the labeled recipient
 - A burst inside the minimum interval is rate limited
 - A sample legacy config keeps its channel chat types, copies a numeric owner id, and leaves outgoing disabled
 - `xl!setoutgoing cwls2`, `manual`, `setallowed p,alliance`, and `none`
