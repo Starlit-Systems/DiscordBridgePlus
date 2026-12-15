@@ -8,10 +8,10 @@
 - Chose a separate internal name, `DiscordBridgePlus`, and a non-destructive config import.
 - Implemented outgoing routing, commands, character lock, sanitizing, rate limits, echo suppression, and the `/pdiscord` sections.
 - Release build of 2.1.1.0 succeeded. Core tests: 33 passed.
-- Published `Starlit-Systems/DiscordBridgePlus` at `af6271c`, tag `v2.1.1.0`. Both feeds list 2.1.1.0. Honorific Carousel remains 0.0.0.3 and SubLedger remains 0.8.1.0.
+- Published `Starlit-Systems/DiscordBridgePlus` at `1a5b517`, tag `v2.1.2.0`. Both feeds list 2.1.2.0. Honorific Carousel remains 0.0.0.3 and SubLedger remains 0.8.1.0.
 - Outgoing tells: reply to a relayed tell, or use `!t Forename Surname@World message`.
 - Discord smiley emoji are rewritten as text. Discord's `:D` emoji is `:D`, and a closed-mouth smile is `:)`.
-- Successful sends do not get a check or an eye. A rejected message gets a cross and a short reason. This 2.1.2.0 change is not published.
+- Successful sends do not get a check or an eye. A rejected message gets a cross and a short reason.
 
 ## In progress
 
