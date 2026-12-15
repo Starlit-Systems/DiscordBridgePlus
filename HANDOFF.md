@@ -1,10 +1,10 @@
 # Handoff
 
-Last updated: 2026-12-14T20:55:00-07:00
+Last updated: 2026-12-14T21:02:00-07:00
 
 ## Phase
 
-Version 2.1.3.0 is in the working tree and is not published. The feed still lists 2.1.2.0. Live in-game verification of the kept heart symbol has not been done.
+Version 2.1.3.0 is published. Live in-game verification of the kept heart and the setup guides has not been done.
 
 ## Upstream
 
@@ -16,10 +16,10 @@ Version 2.1.3.0 is in the working tree and is not published. The feed still list
 ## This fork
 
 - Internal name: `DiscordBridgePlus`
-- Assembly version in the tree: 2.1.3.0. The published feed is still 2.1.2.0.
+- Assembly version: 2.1.3.0
 - GitHub repo: `https://github.com/Starlit-Systems/DiscordBridgePlus`
-- Source commit: `1a5b5176b14aaea21a7f6d5562435a0fcab31038`, tag `v2.1.2.0`
-- Release zip: `https://github.com/starlit-systems/DiscordBridgePlus/releases/download/v2.1.2.0/DiscordBridgePlus.zip`
+- Source commit: `3755521a91668d7699365cb5352597827ea831fd`, tag `v2.1.3.0`
+- Release zip: `https://github.com/starlit-systems/DiscordBridgePlus/releases/download/v2.1.3.0/DiscordBridgePlus.zip`
 - Dalamud API: 15, Discord.Net 3.20.1, .NET 10
 - Chat submission: `UIModule.ProcessChatBoxEntry` on the framework thread, one allowlisted command plus sanitized text
 
@@ -30,10 +30,10 @@ Version 2.1.3.0 is in the working tree and is not published. The feed still list
 - `dotnet test DiscordBridgePlus.Tests --configuration Release`: 33 passed, 0 failed, on 2026-12-14.
 - Plugin Release build: 0 errors. Zip: `Dalamud.DiscordBridge\bin\Release\DiscordBridgePlus\latest.zip`.
 - Outgoing tells: a reply to a relayed tell, or `!t Forename Surname@World message`, submits one `/tell` command.
-- Both feeds list Discord Bridge+ 2.1.2.0. Honorific Carousel stayed at 0.0.0.3 and SubLedger stayed at 0.8.1.0.
-  - Install feed: `https://raw.githubusercontent.com/starlit-systems/DalamudPlugins/main/pluginmaster.json` (`19a1ce0`)
-  - Older feed: `https://raw.githubusercontent.com/starlit-systems/HonorificCarousel/main/pluginmaster.json` (`421fd43`)
-- Tag workflow `49457393190` completed and published `DiscordBridgePlus.zip` (1,947,607 bytes, HTTP 200).
+- Both feeds list Discord Bridge+ 2.1.3.0. Honorific Carousel stayed at 0.0.0.3 and SubLedger stayed at 0.8.1.0.
+  - Install feed: `https://raw.githubusercontent.com/starlit-systems/DalamudPlugins/main/pluginmaster.json` (`ea12a18`)
+  - Older feed: `https://raw.githubusercontent.com/starlit-systems/HonorificCarousel/main/pluginmaster.json` (`90b3bfa`)
+- Tag workflow `49459386636` completed and published `DiscordBridgePlus.zip` (1,951,720 bytes, HTTP 200).
 
 ## Not done
 
@@ -54,7 +54,7 @@ Version 2.1.3.0 is in the working tree and is not published. The feed still list
 
 ## Next step
 
-Publish 2.1.3.0 when asked. The live checks still open are the Alt+3 heart sent unchanged, `:D` sent as `:D`, a cross only on a rejected message, Free Company chat, and the themed settings window.
+Close and reopen `/xlplugins`, then update Discord Bridge+ to 2.1.3.0. The live checks still open are the Alt+3 heart, the setup guides, `:D` sent as `:D`, a cross only on a rejected message, and Free Company chat.
 
 ## Files
 
