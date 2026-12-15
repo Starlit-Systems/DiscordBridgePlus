@@ -6,7 +6,7 @@ Last run on 2026-12-14:
 
 ```text
 dotnet test .\DiscordBridgePlus.Tests\DiscordBridgePlus.Tests.csproj --configuration Release
-Passed: 30, Failed: 0
+Passed: 33, Failed: 0
 ```
 
 The plugin Release build the same day completed with 0 errors. Compilation does not show that a live client accepted a chat line.
@@ -26,7 +26,8 @@ The plugin Release build the same day completed with 0 errors. Compilation does 
 - Logged out, the wrong character, a missing owner id, a paused bridge, and an incoming-only channel
 - `/logout`, a newline followed by `/logout`, and ordinary multiline text collapsed to one line
 - A message over the 500-character chat-box limit is rejected whole
-- Mentions and custom emoji are flattened
+- Mentions are flattened, Discord smiley emoji become text, and other emoji are removed
+- An unknown Free Company membership does not block Free Company chat; a known absence does
 - A duplicate Discord message id submits once
 - A message older than the replay window is ignored
 - A character change and plugin invalidation cancel a pending submission

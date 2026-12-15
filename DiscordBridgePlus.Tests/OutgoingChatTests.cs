@@ -17,6 +17,17 @@ public sealed class OutgoingChatTests
     }
 
     [Fact]
+    public void Unknown_free_company_membership_does_not_block_chat()
+    {
+        var unknown = Route(Auto(OutgoingChatDestination.FreeCompany), "Good morning", game: Online(inFreeCompany: null));
+        Assert.Equal(RouteKind.Accept, unknown.Kind);
+        Assert.Equal("/fc Good morning", unknown.ChatLine);
+
+        var absent = Route(Auto(OutgoingChatDestination.FreeCompany), "Good morning", game: Online(inFreeCompany: false));
+        Assert.Equal(OutgoingReasons.FreeCompanyUnavailable, absent.Reason);
+    }
+
+    [Fact]
     public void Automatic_cwls1_and_fc_route_plain_text()
     {
         var friends = Route(Auto(OutgoingChatDestination.CrossWorldLinkshell1), "Hello friends");
@@ -142,7 +153,29 @@ public sealed class OutgoingChatTests
     public void Mentions_are_not_left_as_markup()
     {
         var decision = Route(Auto(OutgoingChatDestination.FreeCompany), "Hello <@123> <:smile:99> **friend**");
-        Assert.Equal("/fc Hello @user :smile: friend", decision.ChatLine);
+        Assert.Equal("/fc Hello @user friend", decision.ChatLine);
+    }
+
+    [Fact]
+    public void Discord_smiley_emoji_becomes_text()
+    {
+        var slight = Route(Auto(OutgoingChatDestination.Party), "See you \U0001F642");
+        var grin = Route(Auto(OutgoingChatDestination.Party), "See you \U0001F604");
+        var heart = Route(Auto(OutgoingChatDestination.Party), "Thanks \u2764\uFE0F");
+        Assert.Equal("/p See you :)", slight.ChatLine);
+        Assert.Equal("/p See you :)", grin.ChatLine);
+        Assert.Equal("/p Thanks <3", heart.ChatLine);
+    }
+
+    [Fact]
+    public void Other_emoji_are_not_sent_to_the_game()
+    {
+        var decision = Route(Auto(OutgoingChatDestination.Party), "Party \U0001F389 time <a:dance:5>");
+        Assert.Equal("/p Party time", decision.ChatLine);
+
+        var onlyEmoji = Route(Auto(OutgoingChatDestination.Party), "\U0001F389");
+        Assert.Equal(RouteKind.Reject, onlyEmoji.Kind);
+        Assert.Equal(OutgoingReasons.Empty, onlyEmoji.Reason);
     }
 
     [Fact]
@@ -447,7 +480,7 @@ public sealed class OutgoingChatTests
         AllowedDestinations = allowed.ToList(),
     };
 
-    private static GameReadiness Online(string name = "Test Character", ulong contentId = 42)
+    private static GameReadiness Online(string name = "Test Character", ulong contentId = 42, bool? inFreeCompany = true)
     {
         var present = Enumerable.Repeat((bool?)true, 8).ToArray();
         return new GameReadiness
@@ -458,7 +491,7 @@ public sealed class OutgoingChatTests
             ContentId = contentId,
             InParty = true,
             InAlliance = true,
-            InFreeCompany = true,
+            InFreeCompany = inFreeCompany,
             CrossWorldLinkshells = present,
             Linkshells = (bool?[])present.Clone(),
         };

@@ -28,7 +28,7 @@ Commands that start with the prefix never enter step 2. `xl!say` is parsed as a 
 |---|---|
 | `OutgoingDestinationCatalog` | Allowlisted destinations, commands, and aliases |
 | `OutgoingChatRouter` | Pure accept, reject, or ignore decision |
-| `MessageSanitizer` | One-line plain text, mention and emoji flattening, command-looking extra lines rejected |
+| `MessageSanitizer` | One-line plain text, mentions flattened, smileys restored to text, other emoji removed, command-looking extra lines rejected |
 | `OutgoingCommandParser` | `xl!` outgoing commands |
 | `OutgoingPipeline` | Duplicate ids, rate limit, expiry, cancellation, echo records |
 | `LegacyConfigDocument` | Proves import leaves outgoing disabled |
@@ -49,7 +49,7 @@ Read on the framework thread only.
 |---|---|---|
 | Logged in, name, home world, content ID | `IClientState`, `IPlayerState` | Treat as logged out |
 | Party and alliance | `IPartyList.Length` and `IsAlliance` | Reject when the value is false |
-| Free Company | Local player's company tag | Unknown when the player object is missing, so the send is still attempted |
+| Free Company | `InfoProxyFreeCompany.Id`, then the company name, then a non-empty nameplate tag | Unknown when none of those are present, so the send is still attempted. An empty tag is not treated as "not in a Free Company" |
 | Linkshell and CWLS slots | `InfoProxyLinkshell` and `InfoProxyCrossWorldLinkshell` | If every slot looks empty, treat the proxy as not loaded and do not block. If one slot is occupied, empty slots are rejected |
 
 A submission to the client is not proof the slot is joined or that the server accepted the text. The 500-character limit is the chat-box limit, including the command, from the published command guide. It has not been remeasured in this client.

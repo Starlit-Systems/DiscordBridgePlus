@@ -66,12 +66,31 @@ internal static class GameReadinessProbe
         }
     }
 
-    private static bool? ReadFreeCompany()
+    private static unsafe bool? ReadFreeCompany()
     {
-        if (Service.ObjectTable.LocalPlayer is not ICharacter character)
-            return null;
+        try
+        {
+            var proxy = InfoProxyFreeCompany.Instance();
+            if (proxy != null)
+            {
+                if (proxy->Id != 0)
+                    return true;
 
-        return !string.IsNullOrWhiteSpace(character.CompanyTag.TextValue);
+                if (!string.IsNullOrWhiteSpace(proxy->NameString))
+                    return true;
+            }
+        }
+        catch (Exception)
+        {
+            return null;
+        }
+
+        // The nameplate tag is optional. An empty tag does not mean the character left the company.
+        if (Service.ObjectTable.LocalPlayer is ICharacter character
+            && !string.IsNullOrWhiteSpace(character.CompanyTag.TextValue))
+            return true;
+
+        return null;
     }
 
     private static unsafe bool?[] ReadCrossWorldLinkshells()

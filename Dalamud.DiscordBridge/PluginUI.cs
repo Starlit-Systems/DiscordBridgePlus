@@ -1,4 +1,5 @@
-﻿using System.Linq;
+﻿using System;
+using System.Linq;
 using System.Numerics;
 using System.Diagnostics;
 using Dalamud.Bindings.ImGui;
@@ -10,10 +11,19 @@ namespace Dalamud.DiscordBridge
 {
     public class PluginUI(DiscordBridgePlugin plugin)
     {
+        private enum Page
+        {
+            Connection,
+            Messaging,
+            Channels,
+            Status,
+        }
+
         static readonly IPluginLog Logger = Service.Logger;
         private readonly DiscordBridgePlugin Plugin = plugin;
         private bool isVisible;
         private bool showToken;
+        private Page page;
 
         private string token = string.Empty;
         private string username = string.Empty;
@@ -25,9 +35,6 @@ namespace Dalamud.DiscordBridge
         private int modeIndex;
         private int destinationIndex;
         private GameReadiness readiness = GameReadiness.Offline;
-
-        private static Vector4 errorColor = new(1f, 0f, 0f, 1f);
-        private static Vector4 fineColor = new(0.337f, 1f, 0.019f, 1f);
 
         public void Show()
         {
@@ -46,31 +53,129 @@ namespace Dalamud.DiscordBridge
             if (!this.isVisible)
                 return;
 
-            ImGui.SetNextWindowSize(new Vector2(680, 760), ImGuiCond.FirstUseEver);
-            ImGui.Begin("Discord Bridge+", ref this.isVisible);
+            var started = false;
+            BridgeTheme.Push();
+            try
+            {
+                ImGui.SetNextWindowSize(BridgeTheme.S(920, 640), ImGuiCond.FirstUseEver);
+                ImGui.SetNextWindowSizeConstraints(BridgeTheme.S(760, 480), new Vector2(float.MaxValue, float.MaxValue));
+                var draw = ImGui.Begin(
+                    "Discord Bridge+###DiscordBridgePlus",
+                    ref this.isVisible,
+                    ImGuiWindowFlags.NoScrollbar | ImGuiWindowFlags.NoScrollWithMouse);
+                started = true;
+                if (draw)
+                    this.DrawChrome();
+            }
+            finally
+            {
+                if (started)
+                    ImGui.End();
+                BridgeTheme.Pop();
+            }
+        }
 
-            ImGui.TextWrapped("Discord Bridge+ keeps the original FFXIV-to-Discord relay and can also submit chat you type in Discord. Disable the original Discord Bridge before connecting, because both plugins would use the same bot token.");
-            if (!string.IsNullOrEmpty(this.notice))
-                ImGui.TextWrapped(this.notice);
+        private void DrawChrome()
+        {
+            this.DrawHeader();
+            var childFlags = ImGuiWindowFlags.AlwaysUseWindowPadding;
+            if (ImGui.BeginChild("##navigation", new Vector2(BridgeTheme.S(168), 0), true, childFlags))
+                this.DrawNavigation();
+            ImGui.EndChild();
+            ImGui.SameLine();
 
-            if (ImGui.CollapsingHeader("Connection", ImGuiTreeNodeFlags.DefaultOpen))
-                this.DrawConnection();
+            if (ImGui.BeginChild("##workspace", Vector2.Zero, false, childFlags))
+            {
+                if (!string.IsNullOrEmpty(this.notice))
+                {
+                    ImGui.PushTextWrapPos(0);
+                    ImGui.TextColored(BridgeTheme.Mint, this.notice);
+                    ImGui.PopTextWrapPos();
+                    ImGui.Spacing();
+                }
 
-            if (ImGui.CollapsingHeader("Remote messaging", ImGuiTreeNodeFlags.DefaultOpen))
-                this.DrawRemoteMessaging();
+                switch (this.page)
+                {
+                    case Page.Messaging:
+                        this.DrawRemoteMessaging();
+                        break;
+                    case Page.Channels:
+                        this.DrawChannels();
+                        break;
+                    case Page.Status:
+                        this.DrawDiagnostics();
+                        break;
+                    default:
+                        this.DrawConnection();
+                        break;
+                }
+            }
 
-            if (ImGui.CollapsingHeader("Channel routing"))
-                this.DrawChannels();
+            ImGui.EndChild();
+        }
 
-            if (ImGui.CollapsingHeader("Diagnostics"))
-                this.DrawDiagnostics();
+        private void DrawHeader()
+        {
+            var origin = ImGui.GetCursorScreenPos();
+            var list = ImGui.GetWindowDrawList();
+            var center = origin + BridgeTheme.S(16, 16);
+            list.AddCircleFilled(center, BridgeTheme.S(15), BridgeTheme.U32(BridgeTheme.Frame));
+            list.AddCircle(center, BridgeTheme.S(15), BridgeTheme.U32(BridgeTheme.Lavender), 32, BridgeTheme.S(1));
+            list.AddCircle(center, BridgeTheme.S(8), BridgeTheme.U32(BridgeTheme.Blue), 24, BridgeTheme.S(1.5f));
+            list.AddCircleFilled(center + BridgeTheme.S(6, -5), BridgeTheme.S(3), BridgeTheme.U32(BridgeTheme.Pink));
+            ImGui.Dummy(BridgeTheme.S(32, 33));
+            ImGui.SameLine();
+            ImGui.BeginGroup();
+            ImGui.TextColored(BridgeTheme.Lavender, "Discord Bridge+");
+            ImGui.TextDisabled("Send and receive FFXIV chat through Discord");
+            ImGui.EndGroup();
 
-            ImGui.End();
+            var connected = this.Plugin.Discord.State == DiscordState.Ready;
+            var label = connected ? "Connected" : "Not connected";
+            var color = connected ? BridgeTheme.Mint : BridgeTheme.Pink;
+            var textSize = ImGui.CalcTextSize(label);
+            var pad = BridgeTheme.S(12, 5);
+            var pill = textSize + pad * 2;
+            ImGui.SameLine();
+            var gap = ImGui.GetContentRegionAvail().X - pill.X;
+            if (gap > 0)
+                ImGui.SetCursorPosX(ImGui.GetCursorPosX() + gap);
+            var pillPos = ImGui.GetCursorScreenPos();
+            list.AddRectFilled(pillPos, pillPos + pill, BridgeTheme.U32(new Vector4(color.X, color.Y, color.Z, 0.16f)), BridgeTheme.S(12));
+            list.AddRect(pillPos, pillPos + pill, BridgeTheme.U32(color), BridgeTheme.S(12), ImDrawFlags.None, BridgeTheme.S(1));
+            list.AddText(pillPos + pad, BridgeTheme.U32(color), label);
+            ImGui.Dummy(pill);
+            BridgeTheme.GradientLine();
+        }
+
+        private void DrawNavigation()
+        {
+            var position = ImGui.GetWindowPos() + BridgeTheme.S(1, 1);
+            var end = ImGui.GetWindowPos() + ImGui.GetWindowSize() - BridgeTheme.S(1, 1);
+            ImGui.GetWindowDrawList().AddRectFilledMultiColor(
+                position,
+                end,
+                BridgeTheme.U32(new Vector4(.22f, .34f, .60f, .32f)),
+                BridgeTheme.U32(new Vector4(.30f, .22f, .53f, .19f)),
+                BridgeTheme.U32(new Vector4(.63f, .24f, .51f, .25f)),
+                BridgeTheme.U32(new Vector4(.28f, .20f, .44f, .14f)));
+
+            this.NavigationItem("Connection", Page.Connection);
+            this.NavigationItem("Messaging", Page.Messaging);
+            this.NavigationItem("Channels", Page.Channels);
+            ImGui.Separator();
+            this.NavigationItem("Status", Page.Status);
+        }
+
+        private void NavigationItem(string label, Page target)
+        {
+            if (ImGui.Selectable(label, this.page == target, ImGuiSelectableFlags.None, new Vector2(0, BridgeTheme.S(28))))
+                this.page = target;
         }
 
         private void DrawConnection()
         {
-            ImGui.TextWrapped("Enter the bot token and the owner identity, then click Save connection. The token is hidden unless you ask to show it.");
+            BridgeTheme.Section("Connection", "Enter the bot token and the owner identity, then save. The token stays hidden unless you ask to show it. Disable the original Discord Bridge before connecting. Both plugins would use the same bot token.");
             var flags = this.showToken ? ImGuiInputTextFlags.None : ImGuiInputTextFlags.Password;
             ImGui.InputText("Bot token", ref this.token, 100, flags);
             ImGui.Checkbox("Show token", ref this.showToken);
@@ -87,7 +192,7 @@ namespace Dalamud.DiscordBridge
                 DiscordState.TokenInvalid => "Token empty or invalid",
                 _ => "Unknown",
             };
-            ImGui.TextColored(this.Plugin.Discord.State == DiscordState.Ready ? fineColor : errorColor, message);
+            ImGui.TextColored(this.Plugin.Discord.State == DiscordState.Ready ? BridgeTheme.Mint : BridgeTheme.Pink, message);
 
             if (this.Plugin.Discord.State == DiscordState.Ready && ImGui.Button("Join my server"))
             {
@@ -121,6 +226,7 @@ namespace Dalamud.DiscordBridge
 
         private void DrawRemoteMessaging()
         {
+            BridgeTheme.Section("Messaging", "Outgoing chat stays off until you enable it here or with xl!resumeoutgoing. Incoming relay keeps running either way.");
             var enabled = this.Plugin.Config.OutgoingEnabled;
             if (ImGui.Checkbox("Enable Discord-to-FFXIV messaging", ref enabled))
             {
@@ -134,7 +240,7 @@ namespace Dalamud.DiscordBridge
                 ? this.readiness.CharacterName + (string.IsNullOrEmpty(this.readiness.HomeWorld) ? string.Empty : " @ " + this.readiness.HomeWorld)
                 : "(logged out)"));
             var authorized = this.Plugin.Config.AuthorizedCharacters.Any(character => character.Matches(this.readiness));
-            ImGui.Text("Authorized for remote chat: " + (authorized ? "yes" : "no"));
+            ImGui.TextColored(authorized ? BridgeTheme.Mint : BridgeTheme.Pink, authorized ? "This character may send from Discord." : "This character is not authorized yet.");
 
             var lockEnabled = this.Plugin.Config.CharacterLockEnabled;
             if (ImGui.Checkbox("Restrict remote chat to authorized characters", ref lockEnabled))
@@ -186,6 +292,7 @@ namespace Dalamud.DiscordBridge
 
         private void DrawChannels()
         {
+            BridgeTheme.Section("Channels", "Choose where each Discord channel sends. Example aliases: p, alliance, fc, tell, or cwls1.");
             var channels = this.Plugin.Config.ChannelConfigs.OrderBy(pair => pair.Key).ToArray();
             if (channels.Length == 0)
             {
@@ -243,13 +350,13 @@ namespace Dalamud.DiscordBridge
 
         private void DrawDiagnostics()
         {
-            var version = typeof(DiscordBridgePlugin).Assembly.GetName().Version?.ToString() ?? "2.0.0.0";
+            BridgeTheme.Section("Status", "A check mark in Discord means the game client accepted the chat-box entry. It does not prove the server delivered the message.");
+            var version = typeof(DiscordBridgePlugin).Assembly.GetName().Version?.ToString() ?? "2.1.1.0";
             ImGui.Text("Plugin version: " + version);
             ImGui.Text("Dalamud API: 15");
             ImGui.Text("Game ready: " + (this.readiness.LoggedIn ? "logged in" : "logged out"));
             ImGui.Text("Pending outgoing submissions: " + this.Plugin.Outgoing.PendingCount);
             ImGui.TextWrapped("Last result: " + this.Plugin.Outgoing.LastResult);
-            ImGui.TextWrapped("A check mark in Discord means the game client accepted the chat-box entry. It does not prove the server delivered the message.");
         }
 
         private void LoadSelectedChannel()

@@ -1,5 +1,11 @@
 # Changelog
 
+## 2.1.1.0
+
+- Discord smiley emoji are sent as text such as `:)`. Other emoji are left out of the game chat line.
+- Free Company chat is no longer blocked because the nameplate tag is empty.
+- The settings window uses the same kind of header, sidebar, and palette as the other Starlit plugins.
+
 ## 2.1.0.0
 
 - Adds outgoing tells. Replying to a relayed tell sends `/tell` to that character. `!t Forename Surname@World message` is the manual form.

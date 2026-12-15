@@ -1,6 +1,6 @@
 # Handoff
 
-Last updated: 2026-12-14T11:40:00-07:00
+Last updated: 2026-12-14T20:15:00-07:00
 
 ## Phase
 
@@ -16,7 +16,7 @@ Version 2.1.0.0 is published. Live in-game verification has not been done. Publi
 ## This fork
 
 - Internal name: `DiscordBridgePlus`
-- Assembly version: 2.1.0.0
+- Assembly version: 2.1.1.0
 - GitHub repo: `https://github.com/Starlit-Systems/DiscordBridgePlus`
 - Source commit: `7c46b58d3e1ab3d5571cde8a3ffa5fbf733d8625` on `main`, tag `v2.1.0.0`
 - Release zip: `https://github.com/starlit-systems/DiscordBridgePlus/releases/download/v2.1.0.0/DiscordBridgePlus.zip`
@@ -27,7 +27,7 @@ Version 2.1.0.0 is published. Live in-game verification has not been done. Publi
 
 - Upstream clone and baseline Release build (0 errors).
 - Outgoing router, commands, character lock, sanitizer, rate limit, duplicate and stale message handling, echo suppression, `/pdiscord` sections, and config import that does not modify `Dalamud.DiscordBridge.json`.
-- `dotnet test DiscordBridgePlus.Tests --configuration Release`: 30 passed, 0 failed, on 2026-12-14.
+- `dotnet test DiscordBridgePlus.Tests --configuration Release`: 33 passed, 0 failed, on 2026-12-14.
 - Plugin Release build: 0 errors. Zip: `Dalamud.DiscordBridge\bin\Release\DiscordBridgePlus\latest.zip`.
 - Outgoing tells: a reply to a relayed tell, or `!t Forename Surname@World message`, submits one `/tell` command.
 - Both feeds list Discord Bridge+ 2.1.0.0. Honorific Carousel stayed at 0.0.0.3 and SubLedger stayed at 0.8.1.0.
@@ -45,6 +45,9 @@ Version 2.1.0.0 is published. Live in-game verification has not been done. Publi
 - Numerical owner ID is required. A numeric value already stored in `DiscordOwnerName` is accepted as that ID. A username is not.
 - Linkshell slots are enforced only when the info proxy shows at least one occupied slot. An all-empty proxy is treated as unknown.
 - 500 characters includes the channel command. Overlong text is rejected, not split.
+- Smileys that Discord turns into emoji are sent as text such as `:)`. Other emoji are removed before the chat line is built.
+- Free Company membership comes from `InfoProxyFreeCompany`. An empty nameplate tag does not block `/fc`.
+- `/pdiscord` uses a themed header and sidebar, in the same style as the other Starlit plugin windows.
 
 ## Next step
 
