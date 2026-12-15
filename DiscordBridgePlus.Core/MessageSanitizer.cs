@@ -88,7 +88,9 @@ public static partial class MessageSanitizer
 
         if (Rune.DecodeFromUtf16(text.AsSpan(index), out var rune, out var charCount) != OperationStatus.Done)
             return false;
-        if (!IsEmojiBase(rune.Value))
+        if (IsAcceptedGameSymbol(rune.Value))
+            return false;
+        if (!IsEmojiBase(rune.Value) && !IsRewrittenSymbol(rune.Value) && !IsLegacySymbolBlock(rune.Value))
             return false;
 
         var end = ConsumeEmojiTail(text, index + charCount, allowZwj: true);
@@ -171,7 +173,7 @@ public static partial class MessageSanitizer
         0x1F610 or 0x1F611 => ":|",
         0x1F615 or 0x1F612 => ":/",
         0x1F617 or 0x1F618 => ":*",
-        0x2764 or 0x2665 or 0x1F60D => "<3",
+        0x2764 or 0x1F60D => "\u2665",
         0x1F494 => "</3",
         0x1F60E => "B)",
         0x1F602 or 0x1F605 or 0x1F923 => ":')",
@@ -184,8 +186,23 @@ public static partial class MessageSanitizer
         or >= 0x1F680 and <= 0x1F6FF
         or >= 0x1F900 and <= 0x1F9FF
         or >= 0x1FA70 and <= 0x1FAFF
-        or >= 0x1F1E6 and <= 0x1F1FF
-        or >= 0x2600 and <= 0x26FF
+        or >= 0x1F1E6 and <= 0x1F1FF;
+
+    // Symbols from the in-game set posted at
+    // https://na.finalfantasyxiv.com/lodestone/character/12444232/blog/5384056/
+    // Only the ones in the miscellaneous-symbol and dingbat blocks are listed here.
+    // The rest of that post already passes through. The Alt+3 heart is U+2665.
+    private static bool IsAcceptedGameSymbol(int value) => value is
+        0x2600 or 0x2601 or 0x2602 or 0x2603 or 0x2605 or 0x2606
+        or 0x2640 or 0x2642
+        or 0x2660 or 0x2661 or 0x2662 or 0x2663 or 0x2664 or 0x2665 or 0x2666 or 0x2667
+        or 0x266A or 0x266D or 0x266F
+        or 0x2713;
+
+    private static bool IsRewrittenSymbol(int value) => value is 0x263A or 0x2639 or 0x2764;
+
+    private static bool IsLegacySymbolBlock(int value) => value is
+        >= 0x2600 and <= 0x26FF
         or >= 0x2700 and <= 0x27BF;
 
     public static string NormalizeForEcho(string? text)

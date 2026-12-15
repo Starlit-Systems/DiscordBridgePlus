@@ -1,5 +1,10 @@
 # Changelog
 
+## 2.1.3.0
+
+- The Alt+3 heart, and the other chat symbols the game font can draw, are sent unchanged. Discord's emoji heart is sent as that heart instead of `<3`.
+- `/pdiscord` has Bot setup and Chat setup guides. Bot setup covers the Discord application, token, and invite. Chat setup covers channels, remote chat, and the commands.
+
 ## 2.1.2.0
 
 - Discord's `:D` emoji is sent as `:D`. A closed-mouth smile is still sent as `:)`.

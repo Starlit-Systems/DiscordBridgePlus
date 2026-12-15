@@ -19,11 +19,21 @@ namespace Dalamud.DiscordBridge
             Status,
         }
 
+        private enum GuideKind
+        {
+            None,
+            Bot,
+            Chat,
+        }
+
         static readonly IPluginLog Logger = Service.Logger;
         private readonly DiscordBridgePlugin Plugin = plugin;
         private bool isVisible;
         private bool showToken;
+        private bool guideVisible;
         private Page page;
+        private GuideKind guide = GuideKind.None;
+        private string guideCopy = string.Empty;
 
         private string token = string.Empty;
         private string username = string.Empty;
@@ -50,6 +60,12 @@ namespace Dalamud.DiscordBridge
 
         public void Draw()
         {
+            this.DrawSettings();
+            this.DrawGuideWindow();
+        }
+
+        private void DrawSettings()
+        {
             if (!this.isVisible)
                 return;
 
@@ -73,6 +89,85 @@ namespace Dalamud.DiscordBridge
                     ImGui.End();
                 BridgeTheme.Pop();
             }
+        }
+
+        private void OpenGuide(GuideKind kind)
+        {
+            this.guide = kind;
+            this.guideVisible = true;
+            this.guideCopy = string.Empty;
+        }
+
+        private void DrawGuideWindow()
+        {
+            if (!this.guideVisible || this.guide == GuideKind.None)
+                return;
+
+            var bot = this.guide == GuideKind.Bot;
+            var title = bot ? "Discord bot setup###DiscordBridgePlusBot" : "Channels and chat###DiscordBridgePlusChat";
+            var subtitle = bot
+                ? "Create a private bot, then connect it on the Connection tab."
+                : "Tell each Discord room which FFXIV chat it carries, then turn remote chat on.";
+            var steps = bot ? SetupGuide.Bot : SetupGuide.Chat;
+
+            var started = false;
+            BridgeTheme.Push();
+            try
+            {
+                ImGui.SetNextWindowSize(BridgeTheme.S(560, 680), ImGuiCond.FirstUseEver);
+                ImGui.SetNextWindowSizeConstraints(BridgeTheme.S(420, 360), new Vector2(float.MaxValue, float.MaxValue));
+                var draw = ImGui.Begin(title, ref this.guideVisible, ImGuiWindowFlags.NoScrollbar | ImGuiWindowFlags.NoScrollWithMouse);
+                started = true;
+                if (!draw)
+                    return;
+
+                ImGui.TextColored(BridgeTheme.Lavender, bot ? "Discord bot setup" : "Channels and chat");
+                ImGui.PushTextWrapPos(0);
+                ImGui.TextDisabled(subtitle);
+                ImGui.PopTextWrapPos();
+                BridgeTheme.GradientLine();
+                ImGui.Spacing();
+
+                if (ImGui.BeginChild("##guide-steps", Vector2.Zero, false, ImGuiWindowFlags.AlwaysUseWindowPadding))
+                {
+                    for (var i = 0; i < steps.Length; i++)
+                        this.DrawGuideStep(i + 1, steps[i]);
+                }
+
+                ImGui.EndChild();
+            }
+            finally
+            {
+                if (started)
+                    ImGui.End();
+                BridgeTheme.Pop();
+            }
+        }
+
+        private void DrawGuideStep(int number, GuideStep step)
+        {
+            ImGui.TextColored(BridgeTheme.Pink, number.ToString());
+            ImGui.SameLine();
+            ImGui.TextColored(BridgeTheme.Lavender, step.Title);
+            ImGui.Indent(BridgeTheme.S(22));
+            ImGui.PushTextWrapPos(0);
+            ImGui.TextWrapped(step.Body);
+            if (!string.IsNullOrEmpty(step.Warning))
+            {
+                ImGui.Spacing();
+                ImGui.TextColored(BridgeTheme.Pink, step.Warning);
+            }
+
+            ImGui.PopTextWrapPos();
+            if (!string.IsNullOrEmpty(step.Copy))
+            {
+                this.guideCopy = step.Copy;
+                ImGui.SetNextItemWidth(-1);
+                ImGui.InputText("##copy" + number, ref this.guideCopy, 256, ImGuiInputTextFlags.ReadOnly);
+            }
+
+            ImGui.Unindent(BridgeTheme.S(22));
+            ImGui.Spacing();
         }
 
         private void DrawChrome()
@@ -165,6 +260,16 @@ namespace Dalamud.DiscordBridge
             this.NavigationItem("Channels", Page.Channels);
             ImGui.Separator();
             this.NavigationItem("Status", Page.Status);
+
+            var buttonHeight = BridgeTheme.S(28);
+            var reserved = (buttonHeight * 2f) + BridgeTheme.S(8);
+            var spare = ImGui.GetContentRegionAvail().Y - reserved;
+            if (spare > 0)
+                ImGui.Dummy(new Vector2(0, spare));
+            if (ImGui.Button("Bot setup", new Vector2(-1, buttonHeight)))
+                this.OpenGuide(GuideKind.Bot);
+            if (ImGui.Button("Chat setup", new Vector2(-1, buttonHeight)))
+                this.OpenGuide(GuideKind.Chat);
         }
 
         private void NavigationItem(string label, Page target)
@@ -351,7 +456,7 @@ namespace Dalamud.DiscordBridge
         private void DrawDiagnostics()
         {
             BridgeTheme.Section("Status", "A cross in Discord means that message was not submitted. A sent message gets no reaction.");
-            var version = typeof(DiscordBridgePlugin).Assembly.GetName().Version?.ToString() ?? "2.1.2.0";
+            var version = typeof(DiscordBridgePlugin).Assembly.GetName().Version?.ToString() ?? "2.1.3.0";
             ImGui.Text("Plugin version: " + version);
             ImGui.Text("Dalamud API: 15");
             ImGui.Text("Game ready: " + (this.readiness.LoggedIn ? "logged in" : "logged out"));

@@ -11,6 +11,8 @@
 - Published `Starlit-Systems/DiscordBridgePlus` at `1a5b517`, tag `v2.1.2.0`. Both feeds list 2.1.2.0. Honorific Carousel remains 0.0.0.3 and SubLedger remains 0.8.1.0.
 - Outgoing tells: reply to a relayed tell, or use `!t Forename Surname@World message`.
 - Discord smiley emoji are rewritten as text. Discord's `:D` emoji is `:D`, and a closed-mouth smile is `:)`.
+- Game chat symbols, including the Alt+3 heart, are kept. Discord's emoji heart becomes that heart.
+- `/pdiscord` sidebar opens a bot setup guide and a channel and chat guide.
 - Successful sends do not get a check or an eye. A rejected message gets a cross and a short reason.
 
 ## In progress

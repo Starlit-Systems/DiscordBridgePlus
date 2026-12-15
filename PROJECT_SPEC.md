@@ -76,7 +76,7 @@ Rate limiting defaults to at least 1200 ms between submissions and at most 5 in 
 
 ## Text
 
-The message should look like the character typed it. Discord mentions become plain names. A smiley that Discord replaced with an emoji is turned back into the text that was typed, such as `:)` or `:D`. Other emoji, including custom server emoji, are removed because the game chat box cannot draw them. Markdown is flattened. Attachment-only and sticker-only messages are rejected. A newline that starts another command is rejected. Other newlines become spaces. Text longer than 500 characters including the channel command is rejected and is not truncated.
+The message should look like the character typed it. Discord mentions become plain names. A smiley that Discord replaced with an emoji is turned back into the text that was typed, such as `:)` or `:D`. Symbols the game chat font can draw, including the Alt+3 heart, are kept. Discord's emoji heart is sent as that same heart. Other emoji, including custom server emoji, are removed because the game chat box cannot draw them. Markdown is flattened. Attachment-only and sticker-only messages are rejected. A newline that starts another command is rejected. Other newlines become spaces. Text longer than 500 characters including the channel command is rejected and is not truncated.
 
 ## Migration and license
 

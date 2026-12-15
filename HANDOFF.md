@@ -1,10 +1,10 @@
 # Handoff
 
-Last updated: 2026-12-14T20:47:00-07:00
+Last updated: 2026-12-14T20:55:00-07:00
 
 ## Phase
 
-Version 2.1.2.0 is published. Live in-game verification of `:D` and the cross-only reactions has not been done.
+Version 2.1.3.0 is in the working tree and is not published. The feed still lists 2.1.2.0. Live in-game verification of the kept heart symbol has not been done.
 
 ## Upstream
 
@@ -16,7 +16,7 @@ Version 2.1.2.0 is published. Live in-game verification of `:D` and the cross-on
 ## This fork
 
 - Internal name: `DiscordBridgePlus`
-- Assembly version: 2.1.2.0
+- Assembly version in the tree: 2.1.3.0. The published feed is still 2.1.2.0.
 - GitHub repo: `https://github.com/Starlit-Systems/DiscordBridgePlus`
 - Source commit: `1a5b5176b14aaea21a7f6d5562435a0fcab31038`, tag `v2.1.2.0`
 - Release zip: `https://github.com/starlit-systems/DiscordBridgePlus/releases/download/v2.1.2.0/DiscordBridgePlus.zip`
@@ -46,14 +46,15 @@ Version 2.1.2.0 is published. Live in-game verification of `:D` and the cross-on
 - Numerical owner ID is required. A numeric value already stored in `DiscordOwnerName` is accepted as that ID. A username is not.
 - Linkshell slots are enforced only when the info proxy shows at least one occupied slot. An all-empty proxy is treated as unknown.
 - 500 characters includes the channel command. Overlong text is rejected, not split.
-- Smileys that Discord turns into emoji are sent as the text that was typed. `:)` stays `:)`, and `:D` stays `:D`. Other emoji are removed before the chat line is built.
+- Smileys that Discord turns into emoji are sent as the text that was typed. `:)` stays `:)`, and `:D` stays `:D`.
+- Symbols confirmed in FFXIV chat are kept, including the Alt+3 heart. Discord's emoji heart is sent as that heart. Other emoji are removed before the chat line is built.
 - A submitted Discord message gets no reaction. A rejected message gets a cross and a short reason. Echo suppression still drops the relay of that same message.
 - Free Company membership comes from `InfoProxyFreeCompany`. An empty nameplate tag does not block `/fc`.
-- `/pdiscord` uses a themed header and sidebar, in the same style as the other Starlit plugin windows.
+- `/pdiscord` uses a themed header and sidebar, in the same style as the other Starlit plugin windows. Bot setup and Chat setup open step-by-step guides from the sidebar.
 
 ## Next step
 
-Close and reopen `/xlplugins`, then update Discord Bridge+ to 2.1.2.0. The live checks still open are `:D` sent as `:D`, a cross only on a rejected message, Free Company chat, and the themed settings window.
+Publish 2.1.3.0 when asked. The live checks still open are the Alt+3 heart sent unchanged, `:D` sent as `:D`, a cross only on a rejected message, Free Company chat, and the themed settings window.
 
 ## Files
 

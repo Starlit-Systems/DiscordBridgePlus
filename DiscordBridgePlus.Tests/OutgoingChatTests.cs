@@ -161,10 +161,14 @@ public sealed class OutgoingChatTests
     {
         var slight = Route(Auto(OutgoingChatDestination.Party), "See you \U0001F642");
         var grin = Route(Auto(OutgoingChatDestination.Party), "See you \U0001F604");
-        var heart = Route(Auto(OutgoingChatDestination.Party), "Thanks \u2764\uFE0F");
+        var emojiHeart = Route(Auto(OutgoingChatDestination.Party), "Thanks \u2764\uFE0F");
+        var suitHeart = Route(Auto(OutgoingChatDestination.Party), "Thanks \u2665");
+        var symbols = Route(Auto(OutgoingChatDestination.Party), "\u2665\u2605\u266A\u2600\u2713\u2192\u2460");
         Assert.Equal("/p See you :)", slight.ChatLine);
         Assert.Equal("/p See you :D", grin.ChatLine);
-        Assert.Equal("/p Thanks <3", heart.ChatLine);
+        Assert.Equal("/p Thanks \u2665", emojiHeart.ChatLine);
+        Assert.Equal("/p Thanks \u2665", suitHeart.ChatLine);
+        Assert.Equal("/p \u2665\u2605\u266A\u2600\u2713\u2192\u2460", symbols.ChatLine);
     }
 
     [Fact]
