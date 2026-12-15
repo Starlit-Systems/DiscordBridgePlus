@@ -9,7 +9,7 @@ dotnet test .\DiscordBridgePlus.Tests\DiscordBridgePlus.Tests.csproj --configura
 Passed: 33, Failed: 0
 ```
 
-The plugin Release build the same day completed with 0 errors. Compilation does not show that a live client accepted a chat line.
+The plugin Release build the same day completed with 0 errors. The tag `v2.1.1.0` workflow (run 49453923799) also completed with a successful test and build, and published the release zip. Compilation does not show that a live client accepted a chat line.
 
 ## Covered by automated tests
 
