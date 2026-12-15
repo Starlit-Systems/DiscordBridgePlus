@@ -257,6 +257,19 @@ public sealed class OutgoingChatTests
     }
 
     [Fact]
+    public void Outgoing_tell_from_discord_is_not_relayed_back()
+    {
+        Assert.True(TellAddress.TryParseIdentity("Forename Surname@World", out var target));
+        var pipeline = new OutgoingPipeline(new FixedClock(Now));
+        var pending = pipeline.Handle(Input(Manual(OutgoingChatDestination.Tell), "On my way", reply: target)).Pending!;
+        Assert.Equal(PipelineStatus.Submitted, pipeline.Execute(pending, Policy(), Online(), new RecordingSubmitter()).Status);
+
+        Assert.False(pipeline.Echo.TryConsume("TellOutgoing", "Other Person", "Test Character", "Typed in the game", Now, out _));
+        Assert.True(pipeline.Echo.TryConsume("TellOutgoing", "Other Person", "Test Character", "On my way", Now, out var echo));
+        Assert.Equal(ChannelId, echo.DiscordChannelId);
+    }
+
+    [Fact]
     public void Rate_limit_blocks_a_burst()
     {
         var pipeline = new OutgoingPipeline(new FixedClock(Now));

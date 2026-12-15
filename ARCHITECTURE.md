@@ -56,7 +56,7 @@ A submission to the client is not proof the slot is joined or that the server ac
 
 ## Echoes
 
-A pending echo matches the local player's name, the destination's incoming chat type (`Party` and `CrossParty` both match party), and the normalized text. The first match within 20 seconds is consumed and that Discord channel is skipped. Other channels configured for the same incoming type still receive it. Another player, or the same player typing in game with no pending remote send, is relayed normally.
+A pending echo matches the local player's name, the destination's incoming chat type (`Party` and `CrossParty` both match party), and the normalized text. An outgoing tell matches on the text alone, because that log line names the recipient. The first match within 20 seconds is consumed and that Discord channel is skipped. Other channels configured for the same incoming type still receive it. Another player, or the same player typing in game with no pending remote send, is relayed normally.
 
 ## Threading
 

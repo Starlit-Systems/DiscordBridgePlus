@@ -70,7 +70,7 @@ The game must be logged in. Messages are not stored for later and are not replay
 
 Discord reactions: a cross when the message was not submitted, with a short reason. A submitted message gets no reaction. If reactions are forbidden, the short reason is still sent.
 
-Echo suppression remembers the originating channel, destination, normalized text, and a short lifetime. It drops only that channel's copy of that submission. The owner's normal in-game typing and other players' identical text still relay.
+Echo suppression remembers the originating channel, destination, normalized text, and a short lifetime. It drops only that channel's copy of that submission, including an outgoing tell whose log line names the recipient. The owner's normal in-game typing and other players' identical text still relay.
 
 Rate limiting defaults to at least 1200 ms between submissions and at most 5 in 10 seconds. Discord message IDs are remembered so a duplicate event submits once.
 

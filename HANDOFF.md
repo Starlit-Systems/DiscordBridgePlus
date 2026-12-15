@@ -1,10 +1,10 @@
 # Handoff
 
-Last updated: 2026-12-14T21:02:00-07:00
+Last updated: 2026-12-14T21:15:00-07:00
 
 ## Phase
 
-Version 2.1.3.0 is published. Live in-game verification of the kept heart and the setup guides has not been done.
+Version 2.1.4.0 is in the working tree and is not published. The feed still lists 2.1.3.0.
 
 ## Upstream
 
@@ -16,7 +16,7 @@ Version 2.1.3.0 is published. Live in-game verification of the kept heart and th
 ## This fork
 
 - Internal name: `DiscordBridgePlus`
-- Assembly version: 2.1.3.0
+- Assembly version in the tree: 2.1.4.0. The published feed is still 2.1.3.0.
 - GitHub repo: `https://github.com/Starlit-Systems/DiscordBridgePlus`
 - Source commit: `3755521a91668d7699365cb5352597827ea831fd`, tag `v2.1.3.0`
 - Release zip: `https://github.com/starlit-systems/DiscordBridgePlus/releases/download/v2.1.3.0/DiscordBridgePlus.zip`
@@ -27,7 +27,7 @@ Version 2.1.3.0 is published. Live in-game verification of the kept heart and th
 
 - Upstream clone and baseline Release build (0 errors).
 - Outgoing router, commands, character lock, sanitizer, rate limit, duplicate and stale message handling, echo suppression, `/pdiscord` sections, and config import that does not modify `Dalamud.DiscordBridge.json`.
-- `dotnet test DiscordBridgePlus.Tests --configuration Release`: 33 passed, 0 failed, on 2026-12-14.
+- `dotnet test DiscordBridgePlus.Tests --configuration Release`: 34 passed, 0 failed, on 2026-12-14.
 - Plugin Release build: 0 errors. Zip: `Dalamud.DiscordBridge\bin\Release\DiscordBridgePlus\latest.zip`.
 - Outgoing tells: a reply to a relayed tell, or `!t Forename Surname@World message`, submits one `/tell` command.
 - Both feeds list Discord Bridge+ 2.1.3.0. Honorific Carousel stayed at 0.0.0.3 and SubLedger stayed at 0.8.1.0.
@@ -48,7 +48,7 @@ Version 2.1.3.0 is published. Live in-game verification of the kept heart and th
 - 500 characters includes the channel command. Overlong text is rejected, not split.
 - Smileys that Discord turns into emoji are sent as the text that was typed. `:)` stays `:)`, and `:D` stays `:D`.
 - Symbols confirmed in FFXIV chat are kept, including the Alt+3 heart. Discord's emoji heart is sent as that heart. Other emoji are removed before the chat line is built.
-- A submitted Discord message gets no reaction. A rejected message gets a cross and a short reason. Echo suppression still drops the relay of that same message.
+- A submitted Discord message gets no reaction. A rejected message gets a cross and a short reason. That message is not posted back into Discord, including an outgoing tell. Messages typed in the game still relay.
 - Free Company membership comes from `InfoProxyFreeCompany`. An empty nameplate tag does not block `/fc`.
 - `/pdiscord` uses a themed header and sidebar, in the same style as the other Starlit plugin windows. Bot setup and Chat setup open step-by-step guides from the sidebar.
 

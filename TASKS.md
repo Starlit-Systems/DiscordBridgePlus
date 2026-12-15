@@ -7,7 +7,8 @@
 - Baseline Release build of that commit succeeded.
 - Chose a separate internal name, `DiscordBridgePlus`, and a non-destructive config import.
 - Implemented outgoing routing, commands, character lock, sanitizing, rate limits, echo suppression, and the `/pdiscord` sections.
-- Release build of 2.1.1.0 succeeded. Core tests: 33 passed.
+- Release build of 2.1.4.0 succeeded. Core tests: 34 passed.
+- A tell sent from Discord is not posted back into that Discord channel. Messages typed in the game still relay.
 - Published `Starlit-Systems/DiscordBridgePlus` at `3755521`, tag `v2.1.3.0`. Both feeds list 2.1.3.0. Honorific Carousel remains 0.0.0.3 and SubLedger remains 0.8.1.0.
 - Outgoing tells: reply to a relayed tell, or use `!t Forename Surname@World message`.
 - Discord smiley emoji are rewritten as text. Discord's `:D` emoji is `:D`, and a closed-mouth smile is `:)`.

@@ -130,7 +130,9 @@ public sealed class OutgoingEchoTracker
         match = default;
         if (!Enabled)
             return false;
-        if (!IsLocalSender(sender, localPlayerName))
+        // An outgoing tell is always this character speaking. The log names the recipient, not the sender.
+        if (!string.Equals(incomingChatType, "TellOutgoing", StringComparison.Ordinal)
+            && !IsLocalSender(sender, localPlayerName))
             return false;
         if (!OutgoingDestinationCatalog.TryMapIncoming(incomingChatType, out var destination))
             return false;

@@ -1,5 +1,9 @@
 # Changelog
 
+## 2.1.4.0
+
+- A tell sent from Discord is not posted back into Discord. Messages typed in the game still relay. A failed send still gets a cross.
+
 ## 2.1.3.0
 
 - The Alt+3 heart, and the other chat symbols the game font can draw, are sent unchanged. Discord's emoji heart is sent as that heart instead of `<3`.

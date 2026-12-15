@@ -2,11 +2,11 @@
 
 Automated tests live in `DiscordBridgePlus.Tests` and exercise `DiscordBridgePlus.Core` with a fake chat submitter. They do not start FFXIV, Discord, or Dalamud.
 
-Last run on 2026-12-14, after keeping the game heart symbol:
+Last run on 2026-12-14, after outgoing tells are not relayed back:
 
 ```text
 dotnet test .\DiscordBridgePlus.Tests\DiscordBridgePlus.Tests.csproj --configuration Release
-Passed: 33, Failed: 0
+Passed: 34, Failed: 0
 ```
 
 The plugin Release build the same day completed with 0 errors. The tag `v2.1.3.0` workflow (run 49459386636) also completed with a successful test and build, and published the release zip. Compilation does not show that a live client accepted a chat line. The setup guides are drawn by the plugin and were not opened in the live client.
@@ -31,7 +31,7 @@ The plugin Release build the same day completed with 0 errors. The tag `v2.1.3.0
 - A duplicate Discord message id submits once
 - A message older than the replay window is ignored
 - A character change and plugin invalidation cancel a pending submission
-- The originating channel's echo is consumed once; another player and an unmatched in-game line are not
+- The originating channel's echo is consumed once; an outgoing tell matches even though the log names the recipient; another player and an unmatched in-game line are not
 - A burst inside the minimum interval is rate limited
 - A sample legacy config keeps its channel chat types, copies a numeric owner id, and leaves outgoing disabled
 - `xl!setoutgoing cwls2`, `manual`, `setallowed p,alliance`, and `none`
