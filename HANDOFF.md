@@ -1,10 +1,10 @@
 # Handoff
 
-Last updated: 2026-12-14T21:15:00-07:00
+Last updated: 2026-12-14T21:16:00-07:00
 
 ## Phase
 
-Version 2.1.4.0 is in the working tree and is not published. The feed still lists 2.1.3.0.
+Version 2.1.4.0 is published. A message sent from Discord, including a tell, is not posted back into Discord. Messages typed in the game still relay.
 
 ## Upstream
 
@@ -16,10 +16,10 @@ Version 2.1.4.0 is in the working tree and is not published. The feed still list
 ## This fork
 
 - Internal name: `DiscordBridgePlus`
-- Assembly version in the tree: 2.1.4.0. The published feed is still 2.1.3.0.
+- Assembly version: 2.1.4.0
 - GitHub repo: `https://github.com/Starlit-Systems/DiscordBridgePlus`
-- Source commit: `3755521a91668d7699365cb5352597827ea831fd`, tag `v2.1.3.0`
-- Release zip: `https://github.com/starlit-systems/DiscordBridgePlus/releases/download/v2.1.3.0/DiscordBridgePlus.zip`
+- Source commit: `69a40be330ec991cec8968eafd9aea1d0a2c9b8b`, tag `v2.1.4.0`
+- Release zip: `https://github.com/starlit-systems/DiscordBridgePlus/releases/download/v2.1.4.0/DiscordBridgePlus.zip`
 - Dalamud API: 15, Discord.Net 3.20.1, .NET 10
 - Chat submission: `UIModule.ProcessChatBoxEntry` on the framework thread, one allowlisted command plus sanitized text
 
@@ -30,10 +30,10 @@ Version 2.1.4.0 is in the working tree and is not published. The feed still list
 - `dotnet test DiscordBridgePlus.Tests --configuration Release`: 34 passed, 0 failed, on 2026-12-14.
 - Plugin Release build: 0 errors. Zip: `Dalamud.DiscordBridge\bin\Release\DiscordBridgePlus\latest.zip`.
 - Outgoing tells: a reply to a relayed tell, or `!t Forename Surname@World message`, submits one `/tell` command.
-- Both feeds list Discord Bridge+ 2.1.3.0. Honorific Carousel stayed at 0.0.0.3 and SubLedger stayed at 0.8.1.0.
-  - Install feed: `https://raw.githubusercontent.com/starlit-systems/DalamudPlugins/main/pluginmaster.json` (`ea12a18`)
-  - Older feed: `https://raw.githubusercontent.com/starlit-systems/HonorificCarousel/main/pluginmaster.json` (`90b3bfa`)
-- Tag workflow `49459386636` completed and published `DiscordBridgePlus.zip` (1,951,720 bytes, HTTP 200).
+- Both feeds list Discord Bridge+ 2.1.4.0. Honorific Carousel stayed at 0.0.0.3 and SubLedger stayed at 0.8.1.0.
+  - Install feed: `https://raw.githubusercontent.com/starlit-systems/DalamudPlugins/main/pluginmaster.json` (`1841e86`)
+  - Older feed: `https://raw.githubusercontent.com/starlit-systems/HonorificCarousel/main/pluginmaster.json` (`6352014`)
+- Tag workflow `49460956630` completed and published `DiscordBridgePlus.zip` (1,951,755 bytes, HTTP 200).
 
 ## Not done
 
@@ -54,7 +54,7 @@ Version 2.1.4.0 is in the working tree and is not published. The feed still list
 
 ## Next step
 
-Close and reopen `/xlplugins`, then update Discord Bridge+ to 2.1.3.0. The live checks still open are the Alt+3 heart, the setup guides, `:D` sent as `:D`, a cross only on a rejected message, and Free Company chat.
+Close and reopen `/xlplugins`, then update Discord Bridge+ to 2.1.4.0. Leave **Don't repeat Discord messages back into Discord** on. A message typed in Discord, including a tell, should stay in Discord once, and a rejected send should still get a cross. Messages typed in the game should still appear in Discord. The live checks still open are that echo, the Alt+3 heart, the setup guides, `:D` sent as `:D`, and Free Company chat.
 
 ## Files
 
