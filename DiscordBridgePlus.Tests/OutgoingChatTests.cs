@@ -163,7 +163,7 @@ public sealed class OutgoingChatTests
         var grin = Route(Auto(OutgoingChatDestination.Party), "See you \U0001F604");
         var heart = Route(Auto(OutgoingChatDestination.Party), "Thanks \u2764\uFE0F");
         Assert.Equal("/p See you :)", slight.ChatLine);
-        Assert.Equal("/p See you :)", grin.ChatLine);
+        Assert.Equal("/p See you :D", grin.ChatLine);
         Assert.Equal("/p Thanks <3", heart.ChatLine);
     }
 

@@ -2,7 +2,7 @@
 <Project Sdk="Dalamud.NET.Sdk/15.0.0">
   <PropertyGroup>
 	<NoWarn>CA1416,CA1862,IDE0003,IDE0060</NoWarn>
-    <Version>2.1.1.0</Version>
+    <Version>2.1.2.0</Version>
     <AssemblyName>DiscordBridgePlus</AssemblyName>
     <Authors>Starlit Systems</Authors>
     <AllowUnsafeBlocks>true</AllowUnsafeBlocks>

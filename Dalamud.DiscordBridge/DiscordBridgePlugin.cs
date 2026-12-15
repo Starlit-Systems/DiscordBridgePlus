@@ -218,7 +218,6 @@ namespace Dalamud.DiscordBridge
                         out var echo))
                 {
                     suppressChannelId = echo.DiscordChannelId;
-                    this.Outgoing.NoteEcho(echo);
                 }
             }
 

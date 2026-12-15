@@ -68,7 +68,7 @@ These commands are never submitted as chat. Settings survive plugin reload and g
 
 The game must be logged in. Messages are not stored for later and are not replayed after a reconnect. Each attempt rechecks login, the authorized character, the allow list, and the known game state. A short in-memory queue exists only to reach the framework thread and expires in a few seconds.
 
-Discord reactions: check mark when the client accepted the entry, cross when it was rejected, with a short reason. The check mark is not server delivery. A further reaction is added if the local chat log echoes the same message. If reactions are forbidden, the plugin sends a short Discord message instead.
+Discord reactions: a cross when the message was not submitted, with a short reason. A submitted message gets no reaction. If reactions are forbidden, the short reason is still sent.
 
 Echo suppression remembers the originating channel, destination, normalized text, and a short lifetime. It drops only that channel's copy of that submission. The owner's normal in-game typing and other players' identical text still relay.
 
@@ -76,7 +76,7 @@ Rate limiting defaults to at least 1200 ms between submissions and at most 5 in 
 
 ## Text
 
-The message should look like the character typed it. Discord mentions become plain names. A smiley that Discord replaced with an emoji is turned back into text such as `:)`. Other emoji, including custom server emoji, are removed because the game chat box cannot draw them. Markdown is flattened. Attachment-only and sticker-only messages are rejected. A newline that starts another command is rejected. Other newlines become spaces. Text longer than 500 characters including the channel command is rejected and is not truncated.
+The message should look like the character typed it. Discord mentions become plain names. A smiley that Discord replaced with an emoji is turned back into the text that was typed, such as `:)` or `:D`. Other emoji, including custom server emoji, are removed because the game chat box cannot draw them. Markdown is flattened. Attachment-only and sticker-only messages are rejected. A newline that starts another command is rejected. Other newlines become spaces. Text longer than 500 characters including the channel command is rejected and is not truncated.
 
 ## Migration and license
 

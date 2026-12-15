@@ -1,5 +1,10 @@
 # Changelog
 
+## 2.1.2.0
+
+- Discord's `:D` emoji is sent as `:D`. A closed-mouth smile is still sent as `:)`.
+- A submitted message no longer gets a check mark or an eye reaction. A rejected message still gets a cross and a short reason.
+
 ## 2.1.1.0
 
 - Discord smiley emoji are sent as text such as `:)`. Other emoji are left out of the game chat line.

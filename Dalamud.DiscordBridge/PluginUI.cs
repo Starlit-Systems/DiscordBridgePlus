@@ -275,7 +275,7 @@ namespace Dalamud.DiscordBridge
             }
 
             var reactions = this.Plugin.Config.DeliveryReactionsEnabled;
-            if (ImGui.Checkbox("React to submitted and rejected messages", ref reactions))
+            if (ImGui.Checkbox("Mark a rejected message with a cross", ref reactions))
             {
                 this.Plugin.Config.DeliveryReactionsEnabled = reactions;
                 this.Plugin.Config.Save();
@@ -350,8 +350,8 @@ namespace Dalamud.DiscordBridge
 
         private void DrawDiagnostics()
         {
-            BridgeTheme.Section("Status", "A check mark in Discord means the game client accepted the chat-box entry. It does not prove the server delivered the message.");
-            var version = typeof(DiscordBridgePlugin).Assembly.GetName().Version?.ToString() ?? "2.1.1.0";
+            BridgeTheme.Section("Status", "A cross in Discord means that message was not submitted. A sent message gets no reaction.");
+            var version = typeof(DiscordBridgePlugin).Assembly.GetName().Version?.ToString() ?? "2.1.2.0";
             ImGui.Text("Plugin version: " + version);
             ImGui.Text("Dalamud API: 15");
             ImGui.Text("Game ready: " + (this.readiness.LoggedIn ? "logged in" : "logged out"));

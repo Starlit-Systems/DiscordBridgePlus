@@ -16,7 +16,7 @@ A Release build from this tree has not been installed into the live game by this
 
 ## Install from the Starlit Systems feed
 
-Version 2.1.1.0 is listed in the feed.
+Version 2.1.2.0 is listed in the feed.
 
 1. `/xlsettings`, **Experimental**, custom plugin repository:
 
@@ -27,7 +27,7 @@ Version 2.1.1.0 is listed in the feed.
 2. `/xlplugins`, install **Discord Bridge+**.
 3. Keep the original plugin disabled while this one is enabled.
 
-The older feed URL, `https://raw.githubusercontent.com/starlit-systems/HonorificCarousel/main/pluginmaster.json`, lists the same 2.1.1.0 release. Later feed edits must not roll Honorific Carousel or SubLedger backward.
+The older feed URL, `https://raw.githubusercontent.com/starlit-systems/HonorificCarousel/main/pluginmaster.json`, lists the same 2.1.2.0 release. Later feed edits must not roll Honorific Carousel or SubLedger backward.
 
 ## First run
 
@@ -71,6 +71,6 @@ Replace the dev-plugin files with a newer zip, or install the newer feed version
 
 - Outgoing commands say a numerical user ID is required: set it in `/pdiscord` while logged into the game. Do not put the bot token in Discord chat.
 - `xl!status` says the character is not authorized: authorize the current character, or log into the authorized one.
-- A check mark appears but nobody sees the message: the client accepted the chat-box entry and the server, party, or linkshell may still have rejected it.
+- A cross appears: the message was not submitted. The reply under it says why. A message with no reaction was handed to the game client.
 - No reaction appears: the bot needs Add Reactions in that channel. The plugin also sends a short message when the reaction fails.
 - Both plugins flapping online and offline: one of them is still enabled. Disable the original.

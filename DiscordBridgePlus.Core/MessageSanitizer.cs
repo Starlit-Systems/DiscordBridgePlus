@@ -160,8 +160,8 @@ public static partial class MessageSanitizer
 
     private static string EmoticonFor(int value) => value switch
     {
-        0x1F642 or 0x1F60A or 0x1F600 or 0x1F604 or 0x263A => ":)",
-        0x1F603 or 0x1F601 or 0x1F606 => ":D",
+        0x1F642 or 0x1F60A or 0x263A => ":)",
+        0x1F600 or 0x1F603 or 0x1F604 or 0x1F601 or 0x1F606 => ":D",
         0x1F641 or 0x1F61E or 0x1F61F or 0x2639 => ":(",
         0x1F622 or 0x1F62D => ":'(",
         0x1F609 => ";)",

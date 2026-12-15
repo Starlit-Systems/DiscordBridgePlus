@@ -16,7 +16,7 @@ Dalamud identifies the plugin by `InternalName`. This fork uses `DiscordBridgePl
 4. The pipeline rejects duplicates, stale messages, unauthorized authors, paused state, bad destinations, unsafe text, the wrong character, and rate limits.
 5. `FrameworkGameChatSender` calls `UIModule.ProcessChatBoxEntry` with one string: an allowlisted command, a space, and the sanitized body. `saveToHistory` is false.
 6. The echo tracker records the body before that call, because the local chat event can fire before the call returns.
-7. Discord gets a check reaction when the client accepted the entry, or a cross and a short reason when it did not. The check does not mean the game server delivered the message. A second reaction is added if the matching local chat event is observed.
+7. A submitted message gets no Discord reaction. A rejected message gets a cross and a short reason.
 
 Commands that start with the prefix never enter step 2. `xl!say` is parsed as a command and then submitted through the same pipeline with a forced destination.
 

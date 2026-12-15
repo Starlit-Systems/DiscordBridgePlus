@@ -1071,16 +1071,6 @@ namespace Dalamud.DiscordBridge
             await channel.SendMessageAsync(null, embed: embed).ConfigureAwait(false);
         }
 
-        internal async Task TryAddReactionAsync(ulong channelId, ulong messageId, string emoji)
-        {
-            if (this.socketClient.GetChannel(channelId) is not IMessageChannel channel)
-                return;
-
-            var fetched = await channel.GetMessageAsync(messageId).ConfigureAwait(false);
-            if (fetched is IUserMessage userMessage)
-                await userMessage.AddReactionAsync(new Emoji(emoji)).ConfigureAwait(false);
-        }
-
         internal string DescribeChannel(ulong channelId)
         {
             try

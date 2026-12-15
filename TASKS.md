@@ -10,7 +10,8 @@
 - Release build of 2.1.1.0 succeeded. Core tests: 33 passed.
 - Published `Starlit-Systems/DiscordBridgePlus` at `af6271c`, tag `v2.1.1.0`. Both feeds list 2.1.1.0. Honorific Carousel remains 0.0.0.3 and SubLedger remains 0.8.1.0.
 - Outgoing tells: reply to a relayed tell, or use `!t Forename Surname@World message`.
-- Discord smiley emoji are rewritten as text. Other emoji are removed from the game chat line.
+- Discord smiley emoji are rewritten as text. Discord's `:D` emoji is `:D`, and a closed-mouth smile is `:)`.
+- Successful sends do not get a check or an eye. A rejected message gets a cross and a short reason. This 2.1.2.0 change is not published.
 
 ## In progress
 

@@ -127,21 +127,6 @@ internal sealed class OutgoingChatBridge : IDisposable
         await ReplyAsync(message, "Outgoing chat", result, true);
     }
 
-    public void NoteEcho(EchoMatch match)
-    {
-        _ = Task.Run(async () =>
-        {
-            try
-            {
-                await this.plugin.Discord.TryAddReactionAsync(match.DiscordChannelId, match.DiscordMessageId, "\U0001F441");
-            }
-            catch (Exception ex)
-            {
-                Service.Logger.Debug(ex, "Could not mark the local chat echo.");
-            }
-        });
-    }
-
     public void Dispose()
     {
         if (this.disposed)
@@ -290,11 +275,6 @@ internal sealed class OutgoingChatBridge : IDisposable
         if (outcome.Status == PipelineStatus.Submitted)
         {
             this.LastResult = OutgoingReasons.Submitted;
-            if (!this.plugin.Config.DeliveryReactionsEnabled)
-                return;
-
-            if (!await TryReactAsync(message, "\u2705"))
-                await ReplyAsync(message, "Outgoing chat", OutgoingReasons.Submitted, true);
             return;
         }
 
@@ -344,7 +324,7 @@ internal sealed class OutgoingChatBridge : IDisposable
             "Ready for outgoing chat: " + (ready ? "yes" : "no"),
             "Pending submissions: " + this.PendingCount,
             "Last result: " + this.LastResult,
-            "A check mark means the game client accepted the chat box entry. It does not prove the server delivered it.",
+            "A cross marks a message that was not submitted.",
         ]);
     }
 

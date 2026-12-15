@@ -2,7 +2,7 @@
 
 Automated tests live in `DiscordBridgePlus.Tests` and exercise `DiscordBridgePlus.Core` with a fake chat submitter. They do not start FFXIV, Discord, or Dalamud.
 
-Last run on 2026-12-14:
+Last run on 2026-12-14, after the `:D` mapping change:
 
 ```text
 dotnet test .\DiscordBridgePlus.Tests\DiscordBridgePlus.Tests.csproj --configuration Release
@@ -26,7 +26,7 @@ The plugin Release build the same day completed with 0 errors. The tag `v2.1.1.0
 - Logged out, the wrong character, a missing owner id, a paused bridge, and an incoming-only channel
 - `/logout`, a newline followed by `/logout`, and ordinary multiline text collapsed to one line
 - A message over the 500-character chat-box limit is rejected whole
-- Mentions are flattened, Discord smiley emoji become text, and other emoji are removed
+- Mentions are flattened, Discord's `:)` emoji becomes `:)`, Discord's `:D` emoji becomes `:D`, and other emoji are removed
 - An unknown Free Company membership does not block Free Company chat; a known absence does
 - A duplicate Discord message id submits once
 - A message older than the replay window is ignored

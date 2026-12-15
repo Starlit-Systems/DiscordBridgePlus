@@ -1,10 +1,10 @@
 # Handoff
 
-Last updated: 2026-12-14T20:25:00-07:00
+Last updated: 2026-12-14T20:45:00-07:00
 
 ## Phase
 
-Version 2.1.1.0 is published. Live in-game verification has not been done. Public docs use generic channel examples. `main` was rewritten so the published history is upstream plus the Discord Bridge+ commits.
+Version 2.1.2.0 is in the working tree and is not published. The feed still lists 2.1.1.0. Live in-game verification of 2.1.2.0 has not been done.
 
 ## Upstream
 
@@ -16,7 +16,7 @@ Version 2.1.1.0 is published. Live in-game verification has not been done. Publi
 ## This fork
 
 - Internal name: `DiscordBridgePlus`
-- Assembly version: 2.1.1.0
+- Assembly version in the tree: 2.1.2.0. The published feed is still 2.1.1.0.
 - GitHub repo: `https://github.com/Starlit-Systems/DiscordBridgePlus`
 - Source commit: `af6271c9a89f700a1ebde62d3b587a2b89d7405b`, tag `v2.1.1.0`
 - Release zip: `https://github.com/starlit-systems/DiscordBridgePlus/releases/download/v2.1.1.0/DiscordBridgePlus.zip`
@@ -46,13 +46,14 @@ Version 2.1.1.0 is published. Live in-game verification has not been done. Publi
 - Numerical owner ID is required. A numeric value already stored in `DiscordOwnerName` is accepted as that ID. A username is not.
 - Linkshell slots are enforced only when the info proxy shows at least one occupied slot. An all-empty proxy is treated as unknown.
 - 500 characters includes the channel command. Overlong text is rejected, not split.
-- Smileys that Discord turns into emoji are sent as text such as `:)`. Other emoji are removed before the chat line is built.
+- Smileys that Discord turns into emoji are sent as the text that was typed. `:)` stays `:)`, and `:D` stays `:D`. Other emoji are removed before the chat line is built.
+- A submitted Discord message gets no reaction. A rejected message gets a cross and a short reason. Echo suppression still drops the relay of that same message.
 - Free Company membership comes from `InfoProxyFreeCompany`. An empty nameplate tag does not block `/fc`.
 - `/pdiscord` uses a themed header and sidebar, in the same style as the other Starlit plugin windows.
 
 ## Next step
 
-Update Discord Bridge+ to 2.1.1.0 from the Starlit Systems feed, disable the original Discord Bridge, and run the checklist in TESTING.md. The checks that still need a live client are a smiley sent as text, Free Company chat, and the themed settings window.
+Publish 2.1.2.0 when asked, then update from the Starlit Systems feed. The live checks still open are `:D` sent as `:D`, a cross only on a rejected message, Free Company chat, and the themed settings window.
 
 ## Files
 
